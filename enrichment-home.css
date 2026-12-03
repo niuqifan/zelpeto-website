@@ -97,12 +97,52 @@ body {
 .enrichment-hero-figure::before { position: absolute; content: ''; inset: 0 auto 0 0; width: 14%; pointer-events: none; background: linear-gradient(90deg, #fdf1e3, #fdf1e300); }
 .hero-collection-tag { position: absolute; top: 25%; left: 7.5%; z-index: 2; padding: 6px clamp(8px,1.2vw,17px); border: 1px solid #bc63077a; border-radius: 20px; background: #fff5e6ed; color: var(--ink); font-size: clamp(.75rem,1.25vw,1.04rem); font-weight: 750; text-decoration: none; }
 .hero-collection-tag:hover { background: #ffe0ad; }
-.enrichment-sounds .sound-spot { width: 16%; min-width: 0; height: 23%; border-radius: 46% 52% 40% 40%; border: 2px solid transparent; background: transparent; box-shadow: none; cursor: pointer; }
-.enrichment-sounds .sound-spot:is(:hover, :focus-visible, .is-playing) { border-color: #fff5e3; box-shadow: 0 0 0 3px #6b3d3377; }
-.hero-button-word { color: #2e160f; font: 800 clamp(.7rem,1.45vw,1.25rem)/1 'Segoe UI', Arial, sans-serif; text-shadow: 0 1px 2px #fff6; }
-.enrichment-sounds .sound-wave { border-color: #fff5e3; }
-.enrichment-home .hero-sound-status { position: absolute; top: 10px; right: 12px; margin: 0; z-index: 2; background: #fff9f0; border-radius: 7px; padding: 5px 9px; font-size: .74rem; font-weight: 700; pointer-events: none; }
-.enrichment-home .hero-sound-status:empty { display: none; }
+.enrichment-sounds .sound-spot {
+  width: 16%;
+  min-width: 44px;
+  height: max(44px, 23%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  transform: translate(-50%,-50%);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.enrichment-sounds .sound-spot--compact { width: 11%; height: max(44px, 16%); }
+.enrichment-sounds .sound-spot::before {
+  content: '';
+  position: absolute;
+  inset: 15% 3% 26%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #2c13053d 0%, #2c130521 57%, transparent 75%);
+  opacity: 0;
+  transition: opacity .18s ease-out;
+  pointer-events: none;
+}
+.hero-button-word { position: relative; color: #2e160f; font: 800 clamp(.7rem,1.45vw,1.25rem)/1 'Segoe UI', Arial, sans-serif; text-shadow: 0 1px 2px #fff6; transition: transform .18s ease-out; }
+.enrichment-sounds .sound-spot:hover .hero-button-word { text-decoration: underline; text-underline-offset: .21em; }
+.enrichment-sounds .sound-spot:is(:active, .is-pressing)::before { opacity: 1; transition-duration: .07s; }
+.enrichment-sounds .sound-spot:is(:active, .is-pressing) .hero-button-word { transform: translateY(clamp(2px, .38vw, 5px)); transition-duration: .07s; }
+.enrichment-sounds .sound-spot:focus-visible { outline: 0; }
+.enrichment-sounds .sound-spot:focus-visible .hero-button-word { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.enrichment-home .hero-sound-status {
+  position: absolute;
+  top: clamp(8px, 1.7vw, 22px);
+  right: clamp(9px, 2vw, 27px);
+  z-index: 2;
+  max-width: min(20ch, 55%);
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff9f0;
+  color: #54240d;
+  font-size: clamp(.74rem, 1.2vw, 1rem);
+  font-weight: 750;
+  text-align: center;
+  pointer-events: none;
+}
 .enrichment-benefits { border-block: 1px solid #f1e9df; background: #faf6f0; }
 .enrichment-flex-strip {
   padding: 13px 0;
@@ -257,4 +297,6 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .enrichment-home .btn, .enrichment-header .btn { transition: none; }
+  .enrichment-sounds .sound-spot::before, .enrichment-sounds .hero-button-word { transition: none; }
+  .enrichment-sounds .sound-spot:is(:active, .is-pressing) .hero-button-word { transform: none; }
 }
