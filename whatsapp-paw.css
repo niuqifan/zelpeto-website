@@ -1,9 +1,73 @@
-.whatsapp-paw{position:fixed;right:28px;bottom:30px;z-index:1100;width:66px;height:66px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:50%;background:linear-gradient(145deg,#36d97a,#0a9754);box-shadow:0 7px 22px #105a3a40,inset 0 1px 2px #ffffff70;cursor:pointer;text-decoration:none;animation:paw-float 3.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
-.whatsapp-paw svg{width:43px;height:43px;fill:#fff;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px #064a2920)}
-.paw-status{position:absolute;right:2px;bottom:3px;width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:#25d366;box-sizing:content-box}
-.paw-label{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(5px,-50%);padding:11px 15px;background:#fffdf8;color:#17314e;box-shadow:0 4px 20px #17314e20;border-radius:12px;font:600 13px/1.3 Arial,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s}
-.whatsapp-paw:hover,.whatsapp-paw:focus-visible{animation-play-state:paused;background:#119c59}.whatsapp-paw:focus-visible{outline:3px solid #17314e;outline-offset:5px}.whatsapp-paw:hover .paw-label,.whatsapp-paw:focus-visible .paw-label{opacity:1;visibility:visible;transform:translate(0,-50%)}
-.paw-notice{position:fixed;right:28px;bottom:112px;z-index:1101;width:270px;max-width:calc(100vw - 40px);box-sizing:border-box;padding:20px 36px 16px 20px;background:#fffdf8;border:1px solid #e5e2da;border-radius:16px;box-shadow:0 12px 40px #17314e25;color:#17314e;font:14px/1.5 Arial,sans-serif}.paw-notice p{margin:8px 0 0}.paw-notice button{position:absolute;right:9px;top:8px;border:0;background:none;font-size:23px;cursor:pointer;color:#17314e}
-@keyframes paw-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
-@media(max-width:740px){.whatsapp-paw{width:56px;height:56px;right:18px;bottom:calc(22px + env(safe-area-inset-bottom,0px))}.whatsapp-paw svg{width:37px;height:37px}.paw-notice{right:18px;bottom:100px}.paw-label{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.whatsapp-paw{animation:none}.paw-label{transition:none}}
+.floating-contact {
+  position: fixed;
+  z-index: 1100;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+  pointer-events: none;
+}
+
+.floating-contact > a {
+  color: #fff;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-contact > a:hover { transform: translateY(-2px); }
+.floating-contact > a:active { transform: scale(.96); }
+.floating-contact > a:focus-visible {
+  outline: 3px solid #442518;
+  outline-offset: 4px;
+}
+
+.whatsapp-fab {
+  display: grid;
+  place-items: center;
+  width: 61px;
+  height: 61px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #158647;
+  box-shadow: 0 7px 20px #064f2c46;
+}
+
+.whatsapp-fab:hover { background: #096c39; }
+.whatsapp-fab svg { display: block; width: 34px; height: 34px; }
+
+.catalog-fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 9px 18px;
+  border-radius: 24px;
+  background: #a44717;
+  box-shadow: 0 7px 20px #5d2c1e30;
+  font: 750 .9rem/1.25 'Segoe UI', Arial, sans-serif;
+}
+
+.catalog-fab:hover { background: #85340d; }
+
+@media (max-width: 600px) {
+  .floating-contact {
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .whatsapp-fab { width: 49px; height: 49px; }
+  .whatsapp-fab svg { width: 28px; height: 28px; }
+  .catalog-fab { min-height: 44px; padding-inline: 13px; font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact > a { transition: none; }
+  .floating-contact > a:is(:hover, :active) { transform: none; }
+}

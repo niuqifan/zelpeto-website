@@ -1,0 +1,72 @@
+:root {
+  --navy: #17334c;
+  --orange: #b6420c;
+  --cream: #fcf8f3;
+}
+
+.focus-header, .focus-footer {
+  padding-inline: max(5%, calc((100% - 1280px) / 2));
+}
+
+main { max-width: 1440px; padding-inline: 5%; }
+main section { padding-block: clamp(32px, 5vw, 72px); scroll-margin-top: 20px; }
+small { font-size: .875rem; color: #9a3b14; }
+
+.focus-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(25px, 6vw, 84px);
+}
+
+.focus-hero h1 { font-size: clamp(2.65rem, 5vw, 5rem); }
+.focus-hero p { font-size: clamp(1rem, 1.55vw, 1.23rem); }
+.focus-hero figure { margin: 0; }
+.focus-hero img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.focus-hero figcaption, .image-note { font-size: .875rem; color: #526171; margin-top: 12px; }
+.focus-actions { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.plain-link { font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: #9a3b14; }
+.btn { min-height: 44px; align-items: center; font: 700 1rem/1.3 Arial, sans-serif; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #b6420c; outline-offset: 3px; }
+
+#range { border-top: 1px solid #e3d8cb; }
+.focus-range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.focus-range article { display: flex; flex-direction: column; align-items: flex-start; background: #f2e7da; border-radius: 18px; padding: clamp(19px, 2.5vw, 34px); }
+.focus-range img { align-self: center; width: min(100%, 250px); height: auto; }
+.focus-range h3 { font-size: 1.3rem; }
+.focus-range p { margin-top: 0; margin-bottom: 20px; }
+.focus-range .plain-link { margin-top: auto; }
+
+.focus-faq, .focus-quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: clamp(24px, 6vw, 80px); }
+.focus-faq { border-top: 1px solid #e3d8cb; }
+.focus-faq details:first-child { padding-top: 10px; }
+.focus-quote { background: var(--navy); border-radius: 20px; color: white; padding-inline: clamp(22px, 5vw, 62px); margin-bottom: 56px; }
+.focus-quote p { color: #e0e8f0; }
+.focus-quote form { background: var(--cream); color: var(--navy); border-radius: 14px; padding: clamp(18px, 3vw, 30px); }
+.focus-quote label { display: block; margin-bottom: 5px; font-weight: 700; }
+.focus-quote label span { font-weight: 400; }
+.focus-quote input, .focus-quote select, .focus-quote textarea {
+  width: 100%; min-width: 0; margin-bottom: 15px; padding: 11px;
+  background: white; border: 1px solid #a49a91; border-radius: 7px; color: inherit; font: inherit;
+}
+.focus-quote textarea { resize: vertical; display: block; }
+.focus-quote button { border: 0; }
+.focus-quote .plain-link { background: none; margin-top: 10px; padding: 10px 12px; }
+.focus-quote .quote-note { margin-bottom: 0; color: #526171; font-size: .875rem; }
+.focus-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--navy); color: white; padding-block: 26px; }
+
+@media (max-width: 800px) {
+  .focus-hero, .focus-faq, .focus-quote { grid-template-columns: 1fr; }
+  .focus-hero img { max-height: 550px; object-fit: cover; }
+  .focus-range { grid-template-columns: 1fr; }
+  .focus-range img { width: min(100%, 210px); }
+}
+
+@media (max-width: 480px) {
+  .focus-header, .focus-header nav { gap: 10px; }
+  .focus-header nav a { font-size: .875rem; }
+}
+
+.focus-footer .brand svg { width: 32px; height: 32px; }
+.focus-footer { padding-right: max(94px, 5%, calc((100% - 1280px) / 2)); }

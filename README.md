@@ -1,6 +1,6 @@
 # ZELPETO website
 
-最新可编辑网站源码，包括首页、OEM 定制页、狗狗用品页和图片素材。纯 HTML/CSS/JavaScript，无需构建。
+最新可编辑网站源码，包含宠物录音按钮和配套垫子的首页、详情、询价和 WhatsApp 入口。纯 HTML/CSS/JavaScript，无需构建。
 
 ## 在另一台电脑继续工作
 
@@ -23,6 +23,6 @@ git push
 
 ## 当前状态
 
-网站仍在完善。部分页面含预览说明和待完善内容；询盘表单尚未接通自动邮件发送，WhatsApp 可用于联系。产品规格和 MOQ 需按实际产品确认。
+首页询价可打开 WhatsApp 或邮件草稿，由买家核对并发送。产品图为示意，录音时长、尺寸和起订量需按型号确认。旧目录地址会跳转到新版对应区块。
 
 GitHub Pages: https://niuqifan.github.io/zelpeto-website/
