@@ -22,7 +22,7 @@
   padding: 8px 16px;
   color: #17334c;
   background: #fffaf4;
-  font: 700 1rem/1.35 Arial, sans-serif;
+  font: 700 1rem/1.35 var(--site-font);
 }
 
 .experience-view[aria-pressed="true"] { color: #fff; background: #17334c; }
