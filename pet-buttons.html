@@ -4,172 +4,334 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fef8f2">
-  <title>Recordable Pet Talking Buttons | Wholesale &amp; OEM | ZELPETO</title>
-  <meta name="description" content="Compare three recordable talking button styles, explore matching training mats and request a wholesale quote or sample.">
+  <title>Pet Talking Buttons &amp; Training Mats | ZELPETO</title>
+  <meta name="description" content="Compare ZELPETO pet talking buttons, explore interlocking training mats and configure a wholesale kit or sample request.">
   <link rel="stylesheet" href="framework.css">
-  <link rel="stylesheet" href="buttons-only.css">
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="enrichment-home.css">
   <link rel="stylesheet" href="whatsapp-paw.css">
   <link rel="stylesheet" href="pet-buttons.css">
 </head>
-<body>
-  <header class="enrichment-header" id="top">
+<body class="button-detail">
+
+  <svg class="detail-symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="detail-paw" viewBox="0 0 24 24"><path d="M4 15c4-2 4-5 8-5s4 3 8 5c4 4-2 7-5 5a6 6 0 0 0-6 0c-3 2-9-1-5-5Z"/><ellipse cx="4.5" cy="7.5" rx="2" ry="2.7"/><ellipse cx="10" cy="4.5" rx="2" ry="2.6"/><ellipse cx="15.4" cy="4.7" rx="2" ry="2.6"/><ellipse cx="20" cy="8" rx="2" ry="2.7"/></symbol>
+    <symbol id="detail-cap" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></symbol>
+    <symbol id="detail-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="detail-color" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h2a2 2 0 0 0 1-4 2 2 0 0 1 1-4h3a2 2 0 0 0 2-2c0-5-4-8-9-8Z"/><path d="M7 9h.01M10 6.5h.01m4.5 0h.01M7 13h.01"/></symbol>
+    <symbol id="detail-diameter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m3 21 18-18"/></symbol>
+    <symbol id="detail-height" viewBox="0 0 24 24"><path d="M6 4h12M6 20h12m-6-15v14m-3-11 3-3 3 3m-6 8 3 3 3-3"/></symbol>
+    <symbol id="detail-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 19v-9m9-5-9 5-9-5m4-2 9 5"/></symbol>
+    <symbol id="detail-tag" viewBox="0 0 24 24"><path d="M20 4h-8L3 13l8 8 9-9V4Z"/><circle cx="16" cy="8" r="1"/></symbol>
+    <symbol id="detail-people" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M1 19v-2a5 5 0 0 1 4-4m18 6v-2a5 5 0 0 0-4-4"/></symbol>
+    <symbol id="detail-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="detail-chat" viewBox="0 0 24 24"><path d="M3 21l1-5a9 9 0 1 1 4 4l-5 1Z"/><path d="m9 8-1 1c0 3 3 6 6 6l1-1-2-1-1 1-2-2 1-1-2-3Z"/></symbol>
+    <symbol id="detail-audio" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m2-10a9 9 0 0 1 0 12"/></symbol>
+  </svg>
+  <header class="enrichment-header detail-header" id="top">
     <div class="header-content">
       <a href="index.html" class="enrichment-logo" aria-label="ZELPETO home" translate="no">
         <img src="assets/home-reference/zelpeto-logo-original.webp" width="246" height="53" alt="ZELPETO">
       </a>
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="products.html" aria-current="page">Products</a>
+        <details class="nav-dropdown" id="detail-products">
+          <summary>Products</summary>
+          <div class="nav-popover">
+            <a href="products.html">All Collections</a>
+            <a href="pet-buttons.html" aria-current="page">Talking Buttons</a>
+            <a href="products.html#snuffle-mats">Snuffle Mats</a>
+            <a href="products.html#puzzle-toys">Puzzle Toys</a>
+            <a href="products.html#lick-mats">Lick Mats</a>
+            <a href="products.html#treat-dispensers">Treat Dispensers</a>
+            <a href="products.html#training-toys">Training Toys</a>
+          </div>
+        </details>
         <a href="index.html#wholesale">OEM/ODM</a>
-        <a href="index.html#about">About Us</a>
         <a href="index.html#quote">Contact</a>
       </nav>
       <div class="header-tools">
-        <a class="btn home-primary" href="index.html#quote">Get a Quote</a>
+        <a class="btn detail-primary" href="index.html#quote" data-detail-inquiry="Wholesale quote"><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-mail"></use></svg> Inquiry</a>
+        <a class="btn detail-whatsapp" href="https://wa.me/8617629173592" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-chat"></use></svg> WhatsApp</a>
       </div>
     </div>
   </header>
-  <main class="enrichment-home">
-    <div class="enrichment-shell button-detail-page">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span aria-hidden="true">/</span>
-        <a href="products.html#talking-buttons">Products</a><span aria-hidden="true">/</span>
-        <span aria-current="page">Talking Buttons</span>
-      </nav>
-      <section class="buttons-hero" aria-labelledby="product-title">
-        <div class="product-visual">
-          <div class="button-gallery-frame">
-            <img id="button-gallery-image" src="assets/talking-buttons/collection.webp" width="1448" height="1086"
-              alt="White-base talking buttons in multiple colors and a yellow training mat" fetchpriority="high">
-    <div class="underside-markers" id="underside-markers" role="group" aria-label="Bottom view features" hidden>
-      <button type="button" class="underside-marker marker-speaker" data-bottom-feature="speaker" aria-label="Speaker grille" aria-pressed="false"><span aria-hidden="true">+</span></button>
-      <button type="button" class="underside-marker marker-record" data-bottom-feature="record" aria-label="Recording button" aria-pressed="false"><span aria-hidden="true">+</span></button>
-      <button type="button" class="underside-marker marker-battery" data-bottom-feature="battery" aria-label="Battery cover" aria-pressed="false"><span aria-hidden="true">+</span></button>
-    </div>
-          </div>
-          <div class="gallery-switch" role="group" aria-label="Product images">
-            <button type="button" data-gallery="collection" aria-pressed="true">Collection</button>
-            <button type="button" data-gallery="small" aria-pressed="false">Small scalloped</button>
-            <button type="button" data-gallery="black" aria-pressed="false">Black base</button>
-            <button type="button" data-gallery="white" aria-pressed="false">White base</button>
-            <button type="button" data-gallery="mats" aria-pressed="false">Training mats</button>
-            <button type="button" data-gallery="kit" aria-pressed="false">Button &amp; mat kit</button>
-            <button type="button" data-gallery="underside" aria-pressed="false">Bottom view</button>
-          </div>
-          <p id="button-gallery-caption" class="product-note" role="status">Product illustration showing white-base buttons and a training mat.</p>
+
+  <main class="enrichment-home detail-main">
+    <section class="detail-hero" aria-labelledby="detail-title">
+      <figure class="detail-hero-figure">
+        <img src="assets/button-detail/hero-photo.webp" alt="A cat and a golden retriever beside colorful talking buttons and yellow training mats" width="598" height="315" fetchpriority="high">
+        <div class="detail-sound-spots" aria-label="Sample sounds">
+          <button type="button" data-cue="play" style="--x:14%;--y:76%" aria-label="Play example cue"></button>
+          <button type="button" data-cue="treat" style="--x:39%;--y:57%" aria-label="Treat example cue"></button>
+          <button type="button" data-cue="water" style="--x:47%;--y:76%" aria-label="Water example cue"></button>
+          <button type="button" data-cue="love" style="--x:86%;--y:73%" aria-label="Love example cue"></button>
         </div>
-        <div class="buy-panel">
-          <p class="product-kicker">Pet communication for retailers and distributors</p>
-          <h1 id="product-title">Recordable Pet Talking Buttons &amp; Matching Mats</h1>
-          <p>Compare button styles, choose a color assortment and ask about a matching mat or kit for your range.</p>
-          <form id="button-request" action="index.html#quote" method="get">
+      </figure>
+      <div class="detail-hero-inner detail-shell">
+        <div class="detail-hero-copy">
+          <h1 id="detail-title">Pet Talking Buttons &amp;<br> Training Mats</h1>
+          <p>A complete pet communication and training system to help pets express needs, build habits, and strengthen the bond with owners.</p>
+          <div class="detail-actions">
+            <a class="btn detail-primary" href="index.html#quote" data-detail-inquiry="Wholesale quote">Request a Quote <span aria-hidden="true">›</span></a>
+            <a class="btn detail-secondary" href="index.html?inquiry_type=Sample%20request#quote" data-detail-inquiry="Sample request">Get Sample</a>
+          </div>
+          <ul class="hero-details">
+            <li><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-paw"></use></svg><span>Pet<br>Communication</span></li>
+            <li><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-cap"></use></svg><span>Training &amp;<br>Behavior Building</span></li>
+            <li><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-stack"></use></svg><span>Modular &amp;<br>Customizable</span></li>
+          </ul>
+          <button type="button" class="detail-text-button sample-toggle" data-cue="play"><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-audio"></use></svg> Hear a sample</button>
+          <span class="visually-hidden" id="cue-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="style-section detail-block" aria-labelledby="style-title">
+      <div class="detail-shell">
+        <div class="detail-heading"><h2 id="style-title">Choose Your Button Style</h2><p>Different sizes and styles to fit various training needs</p></div>
+        <div class="style-grid">
+          <article class="style-card" data-style="white">
+            <h3><button type="button" class="style-title" data-model-choice="white" aria-pressed="false">White Base Talking Button</button></h3>
+            <p>Classic round style with a white base</p>
+            <div class="style-card-body">
+              <div class="style-visual"><img src="assets/button-detail/white-main.webp" alt="White Base Talking Button" data-style-photo="white"></div>
+              <dl>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-diameter"></use></svg> Diameter</dt><dd>85 mm</dd></div>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-height"></use></svg> Height</dt><dd>35 mm</dd></div>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-color"></use></svg> Colors</dt><dd>10 reference colors</dd></div>
+              </dl>
+            </div>
+            <div class="style-colors" role="group" aria-label="White Base Talking Button colors">
+              <button type="button" class="color-choice color-dot" aria-label="Red" title="Red" aria-pressed="false" data-color="Red" data-color-image="white-red" style="--swatch:#f32922"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Gold" title="Gold" aria-pressed="false" data-color="Gold" data-color-image="white-gold" style="--swatch:#ffca17"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Light Green" title="Light Green" aria-pressed="false" data-color="Light Green" data-color-image="white-light-green" style="--swatch:#cce987"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Teal" title="Teal" aria-pressed="false" data-color="Teal" data-color-image="white-teal" style="--swatch:#36d6c5"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Gray" title="Gray" aria-pressed="false" data-color="Gray" data-color-image="white-gray" style="--swatch:#bac1bf"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Pink" title="Pink" aria-pressed="false" data-color="Pink" data-color-image="white-pink" style="--swatch:#ef3b90"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Yellow" title="Yellow" aria-pressed="false" data-color="Yellow" data-color-image="white-yellow" style="--swatch:#ffe02a"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Light Pink" title="Light Pink" aria-pressed="false" data-color="Light Pink" data-color-image="white-light-pink" style="--swatch:#f792c9"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Lavender" title="Lavender" aria-pressed="true" data-color="Lavender" data-color-image="white-main" style="--swatch:#bd9fdf"></button>
+              <button type="button" class="color-choice color-dot" aria-label="Blue" title="Blue" aria-pressed="false" data-color="Blue" data-color-image="white-blue" style="--swatch:#1748e5"></button>
+            </div>
+          </article>
+          <article class="style-card" data-style="black">
+            <h3><button type="button" class="style-title" data-model-choice="black" aria-pressed="false">Black Base Large Talking Button</button></h3>
+            <p>Larger round surface with a black base</p>
+            <div class="style-card-body">
+              <div class="style-visual"><img src="assets/button-detail/black-main.webp" alt="Black Base Large Talking Button" data-style-photo="black"></div>
+              <dl>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-diameter"></use></svg> Diameter</dt><dd>88 mm</dd></div>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-height"></use></svg> Height</dt><dd>40 mm</dd></div>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-color"></use></svg> Colors</dt><dd>5 reference colors</dd></div>
+              </dl>
+            </div>
+            <div class="style-colors" role="group" aria-label="Black Base Large Talking Button colors">
+              <button type="button" class="color-choice color-photo" aria-label="Red" title="Red" aria-pressed="false" data-color="Red" data-color-image="black-red" style="--swatch:#ff3b32"><img src="assets/button-detail/black-red-chip.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Orange" title="Orange" aria-pressed="false" data-color="Orange" data-color-image="black-orange" style="--swatch:#ff8328"><img src="assets/button-detail/black-orange-chip.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Green" title="Green" aria-pressed="false" data-color="Green" data-color-image="black-green" style="--swatch:#a2d870"><img src="assets/button-detail/black-green-chip.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Yellow" title="Yellow" aria-pressed="false" data-color="Yellow" data-color-image="black-yellow" style="--swatch:#ffdc29"><img src="assets/button-detail/black-yellow-chip.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Blue" title="Blue" aria-pressed="true" data-color="Blue" data-color-image="black-main" style="--swatch:#44ace4"><img src="assets/button-detail/black-blue-chip.webp" alt="" aria-hidden="true"></button>
+            </div>
+          </article>
+          <article class="style-card" data-style="small">
+            <h3><button type="button" class="style-title" data-model-choice="small" aria-pressed="true">Small Buttons for Training Mats</button></h3>
+            <p>Compact style shown with modular mats</p>
+            <div class="style-card-body">
+              <div class="style-visual"><img src="assets/button-detail/small-main.webp" alt="Small Buttons for Training Mats" data-style-photo="small"></div>
+              <dl>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-diameter"></use></svg> Diameter</dt><dd>On request</dd></div>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-height"></use></svg> Height</dt><dd>On request</dd></div>
+                <div><dt><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-color"></use></svg> Colors</dt><dd>6 reference colors</dd></div>
+              </dl>
+            </div>
+            <div class="style-colors" role="group" aria-label="Small Buttons for Training Mats colors">
+              <button type="button" class="color-choice color-photo" aria-label="Orange" title="Orange" aria-pressed="true" data-color="Orange" data-color-image="small-main" style="--swatch:#f38c30"><img src="assets/button-detail/small-orange.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Pink" title="Pink" aria-pressed="false" data-color="Pink" data-color-image="small-pink" style="--swatch:#e74399"><img src="assets/button-detail/small-pink.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Yellow" title="Yellow" aria-pressed="false" data-color="Yellow" data-color-image="small-yellow" style="--swatch:#f1d43c"><img src="assets/button-detail/small-yellow.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Purple" title="Purple" aria-pressed="false" data-color="Purple" data-color-image="small-purple" style="--swatch:#ab61d8"><img src="assets/button-detail/small-purple.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Blue" title="Blue" aria-pressed="false" data-color="Blue" data-color-image="small-blue" style="--swatch:#5ac4e7"><img src="assets/button-detail/small-blue.webp" alt="" aria-hidden="true"></button>
+              <button type="button" class="color-choice color-photo" aria-label="Teal" title="Teal" aria-pressed="false" data-color="Teal" data-color-image="small-teal" style="--swatch:#44ccc3"><img src="assets/button-detail/small-teal.webp" alt="" aria-hidden="true"></button>
+            </div>
+          </article>
+        </div>
+
+        <details class="specs-drawer" id="compare">
+          <summary>Product Specifications</summary>
+          <div class="specs-table-wrap" tabindex="0" role="region" aria-label="Compare button specifications">
+            <table><thead><tr><th scope="col">Specification</th><th scope="col">White base</th><th scope="col">Large black base</th><th scope="col">Small button</th></tr></thead><tbody>
+              <tr><th scope="row">Diameter × height</th><td>85 × 35 mm</td><td>88 × 40 mm</td><td>Confirm by model</td></tr>
+              <tr><th scope="row">Weight</th><td>Confirm by model</td><td>70.4 g</td><td>Confirm by model</td></tr>
+              <tr><th scope="row">Battery type</th><td>2 × AAA</td><td>Confirm by model</td><td>Confirm by model</td></tr>
+              <tr><th scope="row">Shown with training mats</th><td>Compatibility to confirm</td><td>Compatibility to confirm</td><td>Shown in the matching set</td></tr>
+            </tbody></table>
+          </div>
+          <p>Reference specifications. We’ll confirm final specifications, available colors and included accessories when quoting.</p>
+          <button type="button" class="detail-text-button" data-open-bottom>View button underside</button>
+        </details>
+      </div>
+    </section>
+
+    <section class="train-mats detail-block" id="matching-mats" aria-labelledby="mats-title">
+      <div class="detail-shell">
+        <div class="detail-heading"><h2 id="mats-title">Matching Training Mats</h2><p>Interlocking hexagonal mats for organized button layouts.</p></div>
+        <div class="mat-showcase">
+          <div class="mat-layout">
+            <img src="assets/button-detail/mat-arrangement.webp" alt="Interlocking colored training mats arranged with small talking buttons" width="466" height="216" loading="lazy">
+            <details class="layout-preview" id="layout-preview">
+              <summary>Preview the mat layout</summary>
+              <div class="layout-panel">
+                <div id="mat-diagram" class="mat-diagram" aria-hidden="true"></div>
+                <p id="mat-diagram-caption" role="status"></p>
+                <a href="#build-kit">Change kit configuration <span aria-hidden="true">›</span></a>
+              </div>
+            </details>
+          </div>
+          <div class="mat-features">
+            <article><img src="assets/button-detail/mat-edge.webp" alt="Close-up of a mat’s interlocking edge" width="105" height="54" loading="lazy"><div><h3>Puzzle-Edge Modular Design</h3><p>Connect mat edges and expand your layout.</p></div></article>
+            <article><img src="assets/button-detail/mat-colors.webp" alt="Assorted training mat colors" width="105" height="55" loading="lazy"><div><h3>Multiple Colors</h3><p>Choose a color arrangement for your training area.</p></div></article>
+            <article><img src="assets/button-detail/mat-positions.webp" alt="Small buttons arranged on a pink training mat" width="105" height="54" loading="lazy"><div><h3>Organized Button Layouts</h3><p>Keep frequently used cues within reach.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="build-kit detail-block" id="build-kit" aria-labelledby="kit-builder-title">
+      <div class="detail-shell">
+        <div class="detail-heading"><h2 id="kit-builder-title">Build Your Own Kit</h2><p>Choose button style, mat quantity and a color arrangement.</p></div>
+        <div class="kit-config">
+          <form id="button-kit-form" aria-label="Configure your kit">
             <fieldset>
-              <legend>Choose a model or set</legend>
-              <div class="options">
-                <label><input type="radio" name="product" value="Small recording buttons"><span>Small scalloped</span></label>
-                <label><input type="radio" name="product" value="Large recording buttons with black bases"><span>Large · black base</span></label>
-                <label><input type="radio" name="product" value="White-base round recording buttons" checked><span>Round · white base</span></label>
-                <label><input type="radio" name="product" value="Matching mats"><span>Matching mats</span></label>
-                <label><input type="radio" name="product" value="Buttons and mats together"><span>Buttons + mats</span></label>
+              <legend><span class="kit-step" aria-hidden="true">1</span> Button Style</legend>
+              <div class="kit-controls kit-models">
+                <label class="kit-option with-image"><input type="radio" name="model" value="white"><span><img src="assets/button-detail/white-main.webp" alt="" aria-hidden="true"><span><strong>White Base</strong><small>85 × 35 mm</small></span></span></label>
+                <label class="kit-option with-image"><input type="radio" name="model" value="black"><span><img src="assets/button-detail/black-main.webp" alt="" aria-hidden="true"><span><strong>Black Base Large</strong><small>88 × 40 mm</small></span></span></label>
+                <label class="kit-option with-image"><input type="radio" name="model" value="small" checked><span><img src="assets/button-detail/small-main.webp" alt="" aria-hidden="true"><span><strong>Small Button</strong><small>Matching set style</small></span></span></label>
               </div>
             </fieldset>
-            <p class="product-note" id="variant-note" role="status">White base with a colored top.</p>
-            <div class="request-fields">
-              <div><label for="color">Preferred color</label><select id="color" name="color"><option>Recommend available colors</option><option>Mixed colors</option><option>Blue</option><option>Orange</option><option>Green</option><option>Yellow</option><option>Red</option><option>Pink</option><option>Purple</option><option>Gold</option><option>Light Green</option><option>Teal</option><option>Lavender</option><option>Gray</option><option>Light Pink</option><option>Other / custom color request</option></select></div>
-              <div><label for="quantity">Estimated quantity <span>(optional)</span></label><input id="quantity" name="quantity" type="number" min="1" max="10000000" step="1" inputmode="numeric"></div>
-            </div>
-            <div class="product-actions">
-              <button class="btn home-primary" type="submit" name="inquiry_type" value="Wholesale quote">Request a Quote <span aria-hidden="true">→</span></button>
-              <button class="btn button-secondary" type="submit" name="inquiry_type" value="Sample request">Request a Sample</button>
-            </div>
-            <p class="product-note">You can review your selection before sending your inquiry.</p>
+            <fieldset>
+              <legend><span class="kit-step" aria-hidden="true">2</span> Mat Quantity</legend>
+              <div class="kit-controls kit-quantities">
+                <label class="kit-option"><input type="radio" name="mats" value="0"><span>None</span></label>
+                <label class="kit-option"><input type="radio" name="mats" value="1"><span>1 pc</span></label>
+                <label class="kit-option"><input type="radio" name="mats" value="3"><span>3 pcs</span></label>
+                <label class="kit-option"><input type="radio" name="mats" value="7" checked><span>7 pcs</span></label>
+                <label class="kit-option"><input type="radio" name="mats" value="custom"><span>Custom</span></label>
+                <label id="custom-quantity" class="kit-extra" hidden>Custom mat quantity <input type="number" name="custom_mats" min="1" max="9999" inputmode="numeric" disabled></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span class="kit-step" aria-hidden="true">3</span> Color Arrangement</legend>
+              <div class="kit-controls kit-colors">
+                <label class="kit-option"><input type="radio" name="arrangement" value="mixed" checked><span><i class="kit-color mixed" aria-hidden="true"></i> Mixed Colors</span></label>
+                <label class="kit-option"><input type="radio" name="arrangement" value="single"><span><i class="kit-color single" aria-hidden="true"></i> Single Color</span></label>
+                <label class="kit-option"><input type="radio" name="arrangement" value="custom"><span><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-color"></use></svg> Custom</span></label>
+                <label id="single-color" class="kit-extra" hidden>Mat color
+                  <select name="mat_color" disabled><option>Orange</option><option>Green</option><option>Red</option><option>Pink</option><option>Purple</option><option>Blue</option><option>Yellow</option></select>
+                </label>
+                <label id="custom-color" class="kit-extra" hidden>Preferred colors <input type="text" name="custom_colors" maxlength="80" disabled></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span class="kit-step" aria-hidden="true">4</span> Add Full Kit</legend>
+              <div class="kit-controls kit-complete">
+                <label class="kit-option"><input type="radio" name="full_kit" value="yes" checked><span><span><strong>Yes, include a complete kit</strong><small>Buttons + 7 mats + accessories</small></span></span></label>
+                <label class="kit-option"><input type="radio" name="full_kit" value="no"><span>No, selected items only</span></label>
+              </div>
+            </fieldset>
           </form>
-          <details class="cue-preview">
-            <summary>Hear an example cue</summary>
-            <audio controls preload="none" src="assets/sample-play.wav" aria-label="Example play cue"></audio>
-          </details>
+          <aside class="kit-summary-card" aria-labelledby="kit-summary-heading">
+            <h3 id="kit-summary-heading">Kit Summary</h3>
+            <dl aria-live="polite">
+              <div><dt>Button Style</dt><dd id="summary-model">Small Button</dd></div>
+              <div><dt>Mat Quantity</dt><dd id="summary-mats">7 pcs</dd></div>
+              <div><dt>Color Arrangement</dt><dd id="summary-color">Mixed Colors</dd></div>
+              <div><dt>Full Kit</dt><dd id="summary-full">Yes (with accessories)</dd></div>
+            </dl>
+            <a class="btn detail-primary" href="index.html#quote" data-detail-inquiry="Wholesale quote" data-kit-quote>Request a Quote <span aria-hidden="true">›</span></a>
+          </aside>
+          <p id="kit-compatibility" class="kit-compatibility" role="status" hidden></p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="product-comparison" id="compare" aria-labelledby="compare-title">
-        <h2 id="compare-title">Compare the Three Button Styles</h2>
-        <p>Dimensions and other figures shown are reference specifications. Confirm the details for your selected model when requesting a quote.</p>
-        <div class="comparison-scroll" role="region" aria-label="Button specification comparison" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">Specification</th><th scope="col">Small scalloped</th><th scope="col">Large round · black base</th><th scope="col">Round · white base</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Diameter × height</th><td>Confirm by model</td><td>88 × 40 mm</td><td>85 × 35 mm</td></tr>
-              <tr><th scope="row">Weight</th><td>Confirm by model</td><td>70.4 g</td><td>Confirm by model</td></tr>
-              <tr><th scope="row">Body material</th><td>Confirm by model</td><td>Plastic</td><td>Confirm by model</td></tr>
-              <tr><th scope="row">Battery type</th><td>Confirm by model</td><td>Confirm by model</td><td>2 × AAA</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="product-note">Ask for recording time, battery inclusion, color availability, minimum order quantity and lead time for your order.</p>
-      </section>
-
-      <section class="button-pairings" id="matching-mats" aria-labelledby="mats-title">
-        <h2 id="mats-title">Matching Mats &amp; Button Kits</h2>
-        <div class="pairing-grid">
-          <article>
-            <img src="assets/talking-buttons/training-mats.webp" width="1448" height="1086" loading="lazy" alt="Illustration of interlocking colored training mats with white-base buttons">
-            <div class="pairing-copy">
-              <h3>Matching Training Mats</h3>
-              <p>Explore interlocking mats and ask which tile fits your selected button.</p>
-              <a class="btn button-secondary" href="index.html?product=Matching%20mats#quote">Inquire about mats <span aria-hidden="true">→</span></a>
+    <section class="kit-showcase detail-block" aria-labelledby="kit-showcase-title">
+      <div class="detail-shell">
+        <div class="detail-heading"><h2 id="kit-showcase-title">Talking Button &amp; Mat Kit</h2><p>A coordinated set of small buttons, interlocking mats and optional accessories.</p></div>
+        <div class="kit-showcase-grid">
+          <img src="assets/button-detail/kit-arrangement.webp" alt="Example set with colored interlocking mats and small buttons" width="316" height="162" loading="lazy">
+          <div class="kit-includes">
+            <h3>28 Buttons + 7 Mats Set</h3>
+            <ul><li>28 small training buttons</li><li>7 interlocking hexagon mats</li><li>Ask about batteries and icon or writable stickers</li></ul>
+            <p>Illustrated configuration. Confirm included accessories with your quote.</p>
+          </div>
+          <div class="kit-accessories">
+            <h3>Accessory Options</h3>
+            <div>
+              <figure><img src="assets/button-detail/accessory-battery.webp" alt="" width="75" height="73" loading="lazy"><figcaption>Batteries</figcaption></figure>
+              <figure><img src="assets/button-detail/accessory-icons.webp" alt="" width="78" height="75" loading="lazy"><figcaption>Icon stickers</figcaption></figure>
+              <figure><img src="assets/button-detail/accessory-labels.webp" alt="" width="88" height="73" loading="lazy"><figcaption>Writable labels</figcaption></figure>
             </div>
-          </article>
-          <article>
-            <img src="assets/talking-buttons/button-mat-kit.webp" width="1448" height="1086" loading="lazy" alt="Illustrated configuration showing 28 white-base buttons, seven mats and sample accessories">
-            <div class="pairing-copy">
-              <h3>Talking Button &amp; Mat Kit</h3>
-              <p>Example layout shown with 28 buttons and 7 mats. Confirm quantities and included accessories for your order.</p>
-              <a class="btn button-secondary" href="index.html?product=Buttons%20and%20mats%20together#quote">Inquire about kits <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="button-oem" aria-labelledby="button-oem-title">
-        <div><h2 id="button-oem-title">Private-Label Options</h2><p>Share your preferred colors, logo placement, target quantity and packaging requirements. We’ll review the options for your selected model.</p></div>
-        <a class="btn home-primary" href="index.html?inquiry_type=OEM%20%2F%20private-label%20project#quote">Discuss Your OEM Project <span aria-hidden="true">→</span></a>
-      </section>
+    <section class="detail-oem detail-block" aria-labelledby="detail-oem-title">
+      <div class="detail-shell">
+        <div class="detail-heading"><h2 id="detail-oem-title">OEM / ODM &amp; Private Label</h2><p>Discuss customization options for your wholesale order.</p></div>
+        <div class="detail-oem-grid">
+          <article><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-color"></use></svg><div><h3>Custom Colors</h3><p>Discuss button and mat colors by model.</p></div></article>
+          <article><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-box"></use></svg><div><h3>Custom Packaging</h3><p>Ask about packaging formats and artwork.</p></div></article>
+          <article><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-tag"></use></svg><div><h3>Logo &amp; Private Label</h3><p>Share logo files and placement preferences.</p></div></article>
+          <article><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-people"></use></svg><div><h3>Wholesale Support</h3><p>Ask about samples, minimum order quantities and delivery.</p></div></article>
+        </div>
+        <details class="buyer-faq" id="using-the-buttons">
+          <summary>Buyer FAQ</summary>
+          <dl>
+            <div><dt>Can I request a sample?</dt><dd>Choose a model and use Get Sample. We’ll confirm availability, sample costs and shipping.</dd></div>
+            <div><dt>Which buttons fit the mats?</dt><dd>The illustrated matching set shows the small button style. Ask us to verify fit before ordering any other button style with mats.</dd></div>
+            <div><dt>What are the minimum order quantity and lead time?</dt><dd>Tell us the selected model, quantity and whether you need custom packaging so we can confirm your quotation.</dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
 
-      <section class="soft" id="using-the-buttons"><small>AN EVERYDAY ROUTINE</small><h2>Start simple. Stay consistent.</h2><div class="grid three"><article><h3>Choose a familiar cue</h3><p>Pick a short word linked to a routine, such as “play”. Follow the selected model’s instructions to record it.</p></article><article><h3>Make the connection</h3><p>Demonstrate the button before the matching activity. Keep interactions short, positive and supervised.</p></article><article><h3>Build at their pace</h3><p>Introduce more cues gradually. Responses vary; buttons do not guarantee language understanding.</p></article></div><p class="care-note">Use as a supervised interaction accessory, not a chew toy. Follow the supplied instructions for battery handling and cleaning.</p></section>
-<section class="faq"><small>BEFORE YOU ORDER</small><h2>A few useful answers.</h2><details><summary>Can I mix colors and sizes?</summary><p>Tell us your preferred assortment. Available combinations and the minimum quantity for each option will be confirmed in your quotation.</p></details><details><summary>Do all buttons fit all mats?</summary><p>Ask us to confirm which mats fit your chosen model before placing an order.</p></details><details><summary>Can the buttons be re-recorded?</summary><p>Recording, re-recording controls and maximum recording time must be confirmed for the selected model. Request these details with your inquiry.</p></details><details><summary>Can I request samples or branded packaging?</summary><p>Yes, you can request them in your inquiry. Sample availability, charges, branding feasibility and lead times will be confirmed before ordering.</p></details></section>
-
-    </div>
+    <section class="detail-contact detail-shell" aria-labelledby="detail-contact-title">
+      <img src="assets/button-detail/contact-pets.webp" alt="" width="223" height="123" loading="lazy">
+      <div>
+        <h2 id="detail-contact-title">Looking for a Reliable Pet Training Product Supplier?</h2>
+        <p>Contact ZELPETO for wholesale, OEM/ODM or private label cooperation.</p>
+        <div class="detail-actions">
+          <a class="btn detail-primary" href="index.html#quote" data-detail-inquiry="Wholesale quote">Request a Quote <span aria-hidden="true">›</span></a>
+          <a class="btn detail-whatsapp" href="https://wa.me/8617629173592" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-chat"></use></svg> WhatsApp</a>
+          <a class="detail-email" href="mailto:niuqifan764@gmail.com"><svg class="detail-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#detail-mail"></use></svg> niuqifan764@gmail.com</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="enrichment-footer" id="contact">
-    <div class="enrichment-shell footer-row">
-      <div class="footer-group footer-intro">
-        <a href="index.html#top" class="footer-brand" translate="no">ZELPETO</a>
-        <p>Pet enrichment toys for brands, retailers and distributors. Wholesale and OEM/ODM inquiries are welcome.</p>
-      </div>
-      <div class="footer-group">
-        <h2 id="footer-links-title">Quick Links</h2>
-        <nav aria-labelledby="footer-links-title">
-          <a href="index.html#range">Product Collections</a>
-          <a href="pet-buttons.html" aria-current="page">Talking Buttons</a>
-          <a href="index.html#wholesale">OEM / ODM</a>
-          <a href="index.html#about">About Us</a>
-        </nav>
-      </div>
-      <div class="footer-group">
-        <h2>Contact Us</h2>
-        <ul class="footer-contacts">
-          <li><a href="mailto:niuqifan764@gmail.com">niuqifan764@gmail.com</a></li>
-          <li><a href="tel:+8617629173592">+86 176 2917 3592</a></li>
-          <li><a href="https://wa.me/8617629173592" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></li>
-        </ul>
-      </div>
+
+  <footer class="enrichment-footer detail-footer" id="contact">
+    <div class="detail-shell">
+      <a href="index.html" class="enrichment-logo" aria-label="ZELPETO home" translate="no">
+        <img src="assets/home-reference/zelpeto-logo-original.webp" width="246" height="53" alt="ZELPETO">
+      </a>
+      <nav aria-label="Quick links"><a href="index.html">Home</a><a href="products.html">Products</a><a href="index.html#wholesale">OEM/ODM</a><a href="index.html#quote">Contact</a></nav>
+      <p>Pet Communication &amp; Training Solution Partner</p>
     </div>
   </footer>
-  <aside class="floating-contact" aria-label="Quick contact">
-    <a class="catalog-fab" href="index.html?inquiry_type=Catalog%20%26%20pricing%20request#quote">Get Catalog &amp; Pricing</a>
-  </aside>
+
+  <dialog id="bottom-view" aria-labelledby="bottom-view-title">
+    <form method="dialog"><button class="btn detail-secondary" type="submit">Close</button></form>
+    <h2 id="bottom-view-title">Button Underside</h2>
+    <figure>
+      <img src="assets/button-underside-photo.webp" width="800" height="800" alt="White underside with a speaker grille, recording button and battery cover" loading="lazy">
+      <button type="button" class="underside-marker marker-speaker" data-bottom-feature="speaker" aria-label="Speaker grille">+</button>
+      <button type="button" class="underside-marker marker-record" data-bottom-feature="record" aria-label="Recording button">+</button>
+      <button type="button" class="underside-marker marker-battery" data-bottom-feature="battery" aria-label="Battery cover">+</button>
+    </figure>
+    <p id="bottom-view-status" role="status">Select a marker to see each feature. Confirm the layout for your chosen model.</p>
+  </dialog>
   <script src="pet-buttons.js" defer></script>
   <script src="whatsapp-paw.js" defer></script>
 </body>

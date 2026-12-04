@@ -21,6 +21,11 @@ function applySelection(select, value) {
 applySelection(product, selection.get('product'));
 applySelection(color, selection.get('color'));
 applySelection(inquiryType, selection.get('inquiry_type'));
+const detailConfiguration = selection.get('detail_configuration');
+if (detailConfiguration) {
+  const requirements = quoteForm.elements.requirements;
+  requirements.value = detailConfiguration.slice(0, requirements.maxLength);
+}
 const requestedQuantity = selection.get('quantity');
 if (/^[1-9]\d{0,7}$/.test(requestedQuantity ?? '')) {
   quantity.value = requestedQuantity;
