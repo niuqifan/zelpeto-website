@@ -19,13 +19,11 @@
 .detail-header .header-content { width: var(--detail-gutter); min-height: clamp(42px, 4.45vw, 67px); padding: 3px 0; gap: clamp(12px, 2.15vw, 32px); }
 .detail-header .enrichment-logo { width: clamp(128px, 16vw, 230px); }
 .detail-header .header-content nav { justify-content: flex-start; gap: clamp(10px, 2.2vw, 36px); }
-.detail-header .header-tools { gap: clamp(7px, 1.2vw, 18px); }
 .detail-header .nav-dropdown > summary { min-height: 34px; padding-inline: 7px; }
-.button-detail :is(.detail-main,.detail-header) .btn {
+.button-detail .detail-main .btn {
   gap: 6px; justify-content: center; min-height: clamp(34px, 3.65vw, 52px); padding: 6px clamp(12px, 1.95vw, 29px);
   border-radius: 999px; font-size: clamp(.78rem, 1.32vw, 1.16rem); line-height: 1.2; font-weight: 700;
 }
-.button-detail .detail-header .btn { min-height: clamp(30px, 3.2vw, 42px); padding-inline: clamp(11px, 1.6vw, 22px); font-size: clamp(.74rem, 1.18vw, 1rem); }
 .button-detail .detail-primary { border: 1px solid #fff2dc; background: linear-gradient(100deg, #df5705, #ee720b); color: #fff; }
 .button-detail .detail-primary:hover { background: #b74304; }
 .button-detail .detail-secondary { border: 1.5px solid #75452e; background: #fff9f0b5; color: #52210e; }
@@ -36,13 +34,12 @@
 .detail-main p { margin: 0; color: var(--detail-text); }
 .detail-main h1, .detail-main h2, .detail-main h3 { color: var(--detail-ink); }
 .detail-hero {
-  --detail-hero-height: clamp(315px, 33.69vw, 510px);
-  position: relative; isolation: isolate; min-height: var(--detail-hero-height); overflow: hidden; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); position: relative; isolation: isolate; min-height: 315px; overflow: hidden; padding: 0;
   background: linear-gradient(100deg,#faebda 0%,#fbefe0 45%,#ede0d2 70%);
 }
-.detail-hero-figure { position: absolute; inset: 0 0 0 auto; width: 64%; margin: 0; }
-.detail-hero-figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; mask-image: linear-gradient(to right, transparent, #000 15%); }
-.detail-hero-inner { position: relative; pointer-events: none; }
+.detail-hero-figure { grid-area: 1 / 1; position: relative; align-self: center; justify-self: end; width: min(64%, 1216px); margin: 0; }
+.detail-hero-figure img { display: block; width: 100%; height: auto; mask-image: linear-gradient(to right, transparent, #000 15%); }
+.detail-hero-inner { grid-area: 1 / 1; position: relative; align-self: start; pointer-events: none; }
 .detail-hero-copy { display: flow-root; width: 47%; min-width: 310px; padding: clamp(21px, 2.55vw, 41px) 0 6px clamp(0px, 1.5vw, 24px); }
 .detail-hero-copy :is(a,button) { pointer-events: auto; }
 .detail-hero h1 { margin: 0 0 7px; font-size: clamp(30px, 3.48vw, 53px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
@@ -205,7 +202,7 @@
 .marker-record { left: 69.9%; top: 39.3%; }
 .marker-battery { left: 48.7%; top: 64.4%; }
 @media (min-width: 761px) {
-  .detail-header .header-content { grid-template-columns: auto minmax(0,1fr) auto; }
+  .detail-header .header-content { grid-template-columns: auto minmax(0,1fr); }
   .detail-header .header-content nav { padding-left: clamp(10px, 3.65vw, 52px); }
   .layout-preview:not([open]) { position: absolute; right: 7%; bottom: 2px; }
 }
@@ -213,17 +210,15 @@
   #button-kit-form legend { width: clamp(100px, 14vw, 118px); }
 }
 @media (max-width: 760px) {
-  .detail-header .header-content { grid-template-columns: minmax(0,1fr) auto; }
+  .detail-header .header-content { grid-template-columns: minmax(0,1fr); }
   .detail-header .header-content nav { gap: 9px 14px; }
-  .detail-header .header-content .header-tools { justify-content: end; }
-  .detail-header .header-tools .btn { font-size: .72rem; padding-inline: 8px; }
   .detail-hero { display: flex; flex-direction: column; }
-  .detail-hero-inner { order: -1; }
+  .detail-hero-inner { order: -1; align-self: auto; }
   .detail-hero-copy { min-width: 0; width: 100%; padding-top: 17px; }
   .detail-hero-copy > p { width: min(100%, 48ch); }
   .hero-details { width: min(100%, 340px); margin-left: 0; }
-  .detail-hero-figure { position: relative; width: 100%; margin-top: 3px; }
-  .detail-hero-figure img { height: auto; mask-image: linear-gradient(to bottom, transparent, #000 10%); }
+  .detail-hero-figure { width: 100%; margin-top: 3px; }
+  .detail-hero-figure img { mask-image: linear-gradient(to bottom, transparent, #000 10%); }
   .style-card dl div { font-size: .67rem; }
   .mat-showcase { grid-template-columns: 1fr; }
   .mat-layout img { width: min(100%, 520px); margin-inline: auto; }
