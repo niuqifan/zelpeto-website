@@ -1,0 +1,61 @@
+const styleControls = document.querySelectorAll('[data-snuffle-style]');
+const customControls = document.querySelectorAll('[data-snuffle-oem]');
+const inquiryLinks = document.querySelectorAll('[data-snuffle-inquiry]');
+const selectionStatus = document.querySelector('#snuffle-selection-status');
+const matNames = {
+  garden: 'Interactive Garden Mat',
+  carrot: 'Carrot Field Snuffle Mat',
+  sunflower: 'Sunflower Snuffle Mat',
+  'sunflower-shaped': 'Sunflower Shaped Mat',
+  'sunflower-round': 'Round Sunflower Mat',
+};
+
+let selectedStyle;
+const selectedCustomizations = new Set();
+
+function updateInquiryLinks() {
+  const details = [];
+  if (selectedStyle) details.push('Snuffle mat style: ' + matNames[selectedStyle]);
+  if (selectedCustomizations.size) details.push('Customization: ' + [...selectedCustomizations].join(', '));
+
+  for (const link of inquiryLinks) {
+    const url = new URL('index.html', location.href);
+    url.searchParams.set('product', 'Snuffle Mats');
+    url.searchParams.set('inquiry_type', link.dataset.snuffleInquiry);
+    if (details.length) url.searchParams.set('detail_configuration', details.join('\n'));
+    url.hash = 'quote';
+    link.href = url;
+  }
+}
+
+for (const control of styleControls) {
+  control.addEventListener('click', () => {
+    selectedStyle = control.dataset.snuffleStyle;
+    for (const button of styleControls) {
+      button.setAttribute('aria-pressed', String(button === control));
+    }
+    selectionStatus.textContent = 'Selected ' + matNames[selectedStyle] + ' for your inquiry.';
+    updateInquiryLinks();
+  });
+}
+
+for (const control of customControls) {
+  control.addEventListener('click', () => {
+    const option = control.dataset.snuffleOem;
+    const isSelected = !selectedCustomizations.has(option);
+    if (isSelected) selectedCustomizations.add(option);
+    else selectedCustomizations.delete(option);
+    control.setAttribute('aria-pressed', String(isSelected));
+    selectionStatus.textContent = isSelected ? option + ' added to inquiry.' : option + ' removed from inquiry.';
+    updateInquiryLinks();
+  });
+}
+
+updateInquiryLinks();
+
+const quickContact = document.querySelector('.floating-contact');
+const heroActions = document.querySelector('.snuffle-hero .snuffle-actions');
+const contactObserver = new IntersectionObserver(([entry]) => {
+  quickContact.hidden = entry.isIntersecting;
+});
+contactObserver.observe(heroActions);
