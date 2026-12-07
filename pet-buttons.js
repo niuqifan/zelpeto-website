@@ -42,7 +42,7 @@ for (const card of styleCards) {
   for (const swatch of swatches) {
     swatch.addEventListener('click', () => {
       chosenColors.set(key, swatch.dataset.color);
-      photo.src = 'assets/button-detail/' + swatch.dataset.colorImage + '.webp';
+      photo.src = 'assets/button-detail/' + swatch.dataset.colorImage + '.webp?v=hd-20261207';
       photo.alt = models[key].title + ' in ' + swatch.dataset.color;
       kitForm.querySelector('input[name="model"][value="' + key + '"]')
         .closest('label').querySelector('img').src = photo.src;
