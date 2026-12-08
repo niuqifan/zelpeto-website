@@ -9,7 +9,7 @@
 
   function revealProductSection() {
     const target = document.getElementById(location.hash.slice(1));
-    if (!target || target === productDetails || !productDetails.contains(target) || productDetails.open) return;
+    if (!target || target === productDetails || !productDetails?.contains(target) || productDetails.open) return;
     productDetails.open = true;
     target.scrollIntoView();
   }
