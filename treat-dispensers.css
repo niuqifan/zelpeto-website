@@ -1,0 +1,102 @@
+.treat-page .treat-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(5px, .61cqw, 11px); }
+.treat-main .lick-frame { width: 95.5%; }
+.treat-main .lick-heading { font-size: clamp(1.45rem, 2.7cqw, 2.58rem); font-weight: 750; margin: .44em 0 .36em; }
+.treat-main .lick-styles .lick-heading { font-size: clamp(1.52rem, 3.08cqw, 2.93rem); margin: .48em 0 .49em; }
+.treat-main .lick-hero h1 { font-size: clamp(2.15rem, 4.54cqw, 4.32rem); font-weight: 750; letter-spacing: -.035em; line-height: .97; }
+.treat-hero h1 .lick-spark { left: 73%; top: -.18em; }
+.treat-hero .lick-hero-art { width: 57.23%; }
+.treat-hero .lick-hero-art img { aspect-ratio: 586 / 278; mask-image: linear-gradient(90deg, transparent, #000 4.2%); }
+.treat-main .lick-hero p { max-width: min(38ch, 39%); }
+.treat-page :is(.lick-main, .lick-header) .lick-primary:not(:hover) { background: linear-gradient(#ef8233, #c14c06 48%, #c14c06 74%, #d76217); }
+.treat-main .lick-benefits { margin-top: 0; padding-block: clamp(7px, 1cqw, 16px); }
+.treat-main .lick-card { padding: 0 0 clamp(8px, .85cqw, 14px); }
+.treat-main .lick-card > img, .treat-acorn-guide { display: block; width: 100%; height: auto; aspect-ratio: 1.165; object-fit: cover; }
+.treat-main .lick-card-copy { padding: clamp(5px, .55cqw, 8px) clamp(7px, .77cqw, 12px) clamp(4px, .55cqw, 9px); }
+.treat-main .lick-card-copy h3 { font-size: clamp(.89rem, 1.56cqw, 1.48rem); font-weight: 700; letter-spacing: -.036em; }
+.treat-main .lick-checks { font-size: clamp(.73rem, 1.18cqw, 1.1rem); }
+.treat-main .lick-card .btn { min-height: clamp(28px, 2.85cqw, 44px); }
+.treat-acorn-guide {
+  position: relative;
+  margin: 0;
+  border-radius: clamp(9px, 1.43cqw, 21px);
+  overflow: hidden;
+}
+.treat-acorn-guide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.treat-acorn-guide::before, .treat-acorn-guide::after {
+  content: '';
+  position: absolute;
+  border-color: #4e2d1f;
+  border-style: dashed;
+  pointer-events: none;
+}
+.treat-acorn-guide::before { inset: 9% auto 14% 21%; border-width: 0 0 0 1px; }
+.treat-acorn-guide::after { inset: 91% 19% auto 37%; border-width: 1px 0 0; }
+.treat-acorn-guide span {
+  position: absolute;
+  z-index: 1;
+  padding: .2em .45em;
+  border-radius: 999px;
+  background: #c5540d;
+  color: white;
+  font: 700 clamp(.6rem, 1.04cqw, 1.02rem)/1.15 var(--site-font);
+}
+.treat-acorn-height { left: 2.5%; top: 45%; }
+.treat-acorn-width { left: 50%; bottom: .5%; }
+.treat-acorn-guide .treat-acorn-hole { right: 1.9%; top: 49%; background: #fff5e8; color: var(--lick-ink); }
+.treat-acorn-hole::before { content: ''; position: absolute; top: 50%; left: -12px; width: 11px; border-top: 1px solid #fff4e5; }
+.treat-main .lick-feature { padding-bottom: 0; }
+.treat-main .lick-feature > img { aspect-ratio: 1.861; }
+.treat-main .lick-feature h3 { min-height: 2.62em; justify-content: center; gap: .5em; padding: .2em 3.7%; font-size: clamp(.78rem, 1.39cqw, 1.28rem); font-weight: 700; letter-spacing: -.018em; }
+.treat-main .lick-feature .lick-icon { width: 1.7em; height: 1.7em; }
+.treat-main .lick-spec { padding: 0 0 clamp(3px, .45cqw, 8px); }
+.treat-main .lick-spec h3 {
+  width: 100%;
+  padding: .44em .15em;
+  border-radius: 11px 11px 7px 7px;
+  background: linear-gradient(105deg, #c76a22, #b85a15);
+  text-align: center;
+  font-size: clamp(.73rem, 1.32cqw, 1.23rem);
+  font-weight: 700;
+}
+.treat-main .lick-spec-body { align-items: center; grid-template-columns: minmax(0, .9fr) minmax(0, 1.17fr); gap: 0; padding: 3px 3px 0; }
+.treat-main .lick-spec-body img { display: block; width: 100%; height: auto; max-height: clamp(65px, 8.7cqw, 130px); aspect-ratio: 420 / 465; object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.05); }
+.treat-main .lick-spec-body ul { min-height: auto; padding: .2em .18em .2em 1.2em; background: none; font-size: clamp(.69rem, 1.12cqw, 1.03rem); }
+.treat-main .lick-spec-body li::marker { color: #ca5809; }
+.treat-main .lick-oem-grid { gap: clamp(5px, .61cqw, 11px); }
+.treat-main .lick-oem-grid button { justify-content: flex-start; padding-inline: clamp(8px, 2.3cqw, 34px) clamp(6px, 1.4cqw, 21px); }
+.treat-use-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(5px, .61cqw, 11px); }
+.treat-use-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 580 / 284; object-fit: cover; border: 1px solid #fff5e9; border-radius: clamp(10px, 1.45cqw, 22px); }
+.treat-main .lick-contact { grid-template-columns: 26.4% minmax(0, 1.18fr) minmax(0, 1fr); min-height: clamp(96px, 10.1cqw, 153px); gap: 1.45%; padding-right: 3.3%; }
+.treat-main .lick-contact h2 { font-size: clamp(1.22rem, 2.6cqw, 2.48rem); font-weight: 750; }
+.treat-main .lick-contact h2::after { display: none; }
+.treat-main .lick-contact-links { border-left: 0; padding-left: 0; }
+
+@media (max-width: 790px) {
+  .treat-main .lick-oem-grid button { padding-inline: 7px; }
+  .treat-page .lick-style-grid, .treat-page .lick-spec-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  .treat-main .lick-hero p { max-width: 36ch; }
+  .treat-hero .lick-hero-art { width: 100%; }
+  .treat-hero .lick-hero-art img { mask-image: linear-gradient(transparent, #000 9%); }
+  .treat-page .treat-five, .treat-use-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .treat-main .lick-card-copy { padding-inline: 7px; }
+  .treat-main .lick-style-grid .lick-card:last-child {
+    display: grid;
+    grid-template-columns: 47% minmax(0, 1fr);
+    grid-column: 1 / -1;
+    align-items: center;
+    padding-bottom: 0;
+  }
+  .treat-main .lick-style-grid .lick-card:last-child > img { grid-row: span 2; height: 100%; }
+  .treat-main .lick-style-grid .lick-card:last-child .btn { justify-self: start; margin: 0 7px 8px; }
+  .treat-main .lick-feature:last-child { grid-template-columns: 47% minmax(0, 1fr); }
+  .treat-main .lick-feature:last-child img { grid-row: auto; height: auto; }
+  .treat-main .lick-feature:last-child h3 { align-self: center; }
+  .treat-main .lick-spec-grid .lick-spec:last-child { grid-column: 1 / -1; }
+  .treat-main .lick-contact { grid-template-columns: minmax(0,1fr); gap: 6px; padding-right: 10px; }
+}
+@media (max-width: 365px) {
+  .treat-main .lick-hero h1 { font-size: 2rem; }
+  .treat-page .lick-spec-body { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+}
