@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="buttons-only.css">
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="button-3d.css">
-  <link rel="stylesheet" href="enrichment-home.css">
+  <link rel="stylesheet" href="enrichment-home.css?v=shop-reviews">
   <link rel="stylesheet" href="whatsapp-paw.css">
 </head>
 <body>
@@ -187,9 +187,12 @@
 
       <section class="partner-section" aria-labelledby="partner-title">
         <div class="partner-intro">
-          <h2 id="partner-title">Why partner with ZELPETO?</h2>
-          <p>Build a pet enrichment range with options for wholesale, coordinated kits and private label.</p>
-          <a class="partner-link" href="products.html">Explore the catalog <span aria-hidden="true">→</span></a>
+          <h2 id="partner-title">Wholesale Pet Toys for Online Retailers</h2>
+          <p>ZELPETO welcomes wholesale inquiries from pet retailers in Southeast Asia and from sellers on Amazon, Shopee, and TikTok Shop. Tell us which products you’re interested in, your target market, and your estimated order quantity. We’ll confirm availability and pricing for your selection.</p>
+          <div class="partner-actions">
+            <a class="btn home-primary" href="#quote" data-inquiry-type="Wholesale quote">Request a Wholesale Quote</a>
+            <a class="partner-link" href="products.html">Explore the catalog <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <ul class="partner-cards">
           <li><span class="partner-icon"><svg class="enrichment-icon" aria-hidden="true"><use href="#enrichment-play"></use></svg></span><div><h3>Pet enrichment range</h3><p>Find foraging, training and interactive toys for your assortment.</p></div></li>
@@ -230,6 +233,37 @@
             <a href="whatsapp.html">WhatsApp</a>
             <a href="#details">Buyer FAQ</a>
           </div>
+          <section class="shop-reviews" id="shop-reviews" aria-labelledby="shop-reviews-title">
+            <h3 id="shop-reviews-title">Reviews from Our Shopee Taiwan Store</h3>
+            <p class="shop-review-source"><span lang="zh-Hant">寵物夢想家工作室</span> · Translated excerpts</p>
+            <div class="shop-review-track" id="shop-review-track">
+              <figure class="shop-review-card">
+                <span class="shop-review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote><p>“Great product quality, quick shipping and careful packaging. The price was fair, and I’ll buy again when I need more.”</p></blockquote>
+                <figcaption>Shopee Taiwan buyer</figcaption>
+              </figure>
+              <figure class="shop-review-card">
+                <span class="shop-review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote><p>“The design stood out right away. It felt well made and comfortable to hold. The seller processed my order quickly, and it arrived safely.”</p></blockquote>
+                <figcaption>Shopee Taiwan buyer</figcaption>
+              </figure>
+              <figure class="shop-review-card">
+                <span class="shop-review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote><p>“The seller shipped it quickly. A scratching board is a must if you have cats at home. This one works well, and I’ll buy it again.”</p></blockquote>
+                <figcaption>Shopee Taiwan buyer</figcaption>
+              </figure>
+              <figure class="shop-review-card">
+                <span class="shop-review-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote><p>“My pets loved the little toys. As soon as I unpacked the cat scratcher house, they ran right in and started using it. It was great!”</p></blockquote>
+                <figcaption>Shopee Taiwan buyer · <time datetime="2025-07-22">July 2025</time></figcaption>
+              </figure>
+            </div>
+            <div class="shop-review-controls" role="group" aria-label="Review controls" hidden>
+              <button type="button" data-review-step="-1" aria-controls="shop-review-track" aria-label="Previous review">←</button>
+              <button type="button" data-review-step="1" aria-controls="shop-review-track" aria-label="Next review">→</button>
+              <button type="button" data-review-playback aria-controls="shop-review-track">Pause</button>
+            </div>
+          </section>
         </section>
 
         <section class="enrichment-quote" id="quote" aria-labelledby="quote-title" tabindex="-1">
@@ -506,6 +540,7 @@
   <script src="buttons-only.js" defer></script>
   <script src="button-3d.js" defer></script>
   <script src="enrichment-home.js" defer></script>
+  <script src="shop-reviews.js" defer></script>
   <script src="whatsapp-paw.js" defer></script>
 </body>
 </html>
