@@ -1,0 +1,139 @@
+(() => {
+  const controls = document.querySelector('#catalog-controls');
+  const form = document.querySelector('#catalog-search');
+  const { query, category } = form.elements;
+  const tabs = [...controls.querySelectorAll('[data-category]')];
+  const grid = document.querySelector('#catalog-grid');
+  const resultsStatus = document.querySelector('#catalog-results-status');
+  const empty = document.querySelector('#catalog-empty');
+  const list = document.querySelector('#catalog-selection');
+  const count = document.querySelector('#catalog-count');
+  const listHint = document.querySelector('#catalog-list-hint');
+  const listStatus = document.querySelector('#catalog-list-status');
+  const send = document.querySelector('#catalog-send');
+  const sample = document.querySelector('#catalog-sample');
+  const quote = document.querySelector('[data-catalog-quote]');
+  const storageKey = 'zelpeto.catalog.inquiry';
+  const cards = new Map([...grid.querySelectorAll('.catalog-tile')].map(card => {
+    const title = card.querySelector('h2').textContent.trim();
+    return [card.id, {
+      card,
+      title,
+      search: (title + ' ' + card.dataset.keywords).toLowerCase(),
+      product: card.dataset.quoteProduct,
+      button: card.querySelector('[data-catalog-save]'),
+    }];
+  }));
+  const selected = new Set();
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) saved.filter(id => cards.has(id)).forEach(id => selected.add(id));
+  } catch {
+    // Keep selections available for this visit if storage is unavailable.
+  }
+
+  function filter() {
+    const terms = query.value.toLowerCase().match(/[a-z0-9]+/g) || [];
+    let shown = 0;
+    for (const [id, item] of cards) {
+      const visible = (!category.value || id === category.value) &&
+        terms.every(term => item.search.includes(term));
+      item.card.hidden = !visible;
+      if (visible) shown++;
+    }
+    for (const tab of tabs) {
+      tab.setAttribute('aria-pressed', String(tab.dataset.category === category.value));
+    }
+    empty.hidden = shown !== 0;
+    resultsStatus.textContent = shown === 1 ? '1 collection found.' : shown + ' collections found.';
+  }
+
+  function inquiryHref(items, type) {
+    const params = new URLSearchParams({ inquiry_type: type });
+    if (items.length) {
+      params.set('product', items[0].product);
+      params.set('detail_configuration', 'Requested collections:\n' +
+        items.map(item => '• ' + item.title).join('\n'));
+    }
+    return 'index.html?' + params + '#quote';
+  }
+
+  function renderInquiry() {
+    const items = [...selected].map(id => cards.get(id));
+    count.textContent = String(items.length);
+    listHint.hidden = items.length > 0;
+    list.hidden = !items.length;
+    sample.hidden = !items.length;
+    for (const [id, item] of cards) {
+      item.button.setAttribute('aria-pressed', String(selected.has(id)));
+    }
+    list.replaceChildren(...[...selected].map(id => {
+      const item = cards.get(id);
+      const row = document.createElement('li');
+      const title = document.createElement('span');
+      title.textContent = item.title;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.dataset.removeCategory = id;
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', 'Remove ' + item.title + ' from inquiry list');
+      row.append(title, remove);
+      return row;
+    }));
+    quote.href = inquiryHref(items, 'Wholesale quote');
+    send.href = items.length ? quote.href : '#catalog-grid';
+    sample.href = inquiryHref(items, 'Sample request');
+  }
+
+  function toggleSelection(id) {
+    const removed = selected.delete(id);
+    if (!removed) selected.add(id);
+    renderInquiry();
+    listStatus.textContent = cards.get(id).title + (removed ? ' removed. ' : ' added. ') +
+      selected.size + (selected.size === 1 ? ' collection selected.' : ' collections selected.');
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...selected]));
+    } catch {
+      // Selection still works without storage.
+    }
+  }
+
+  for (const [id, item] of cards) item.button.addEventListener('click', () => toggleSelection(id));
+  list.addEventListener('click', event => {
+    const button = event.target.closest('[data-remove-category]');
+    if (!button) return;
+    const position = [...list.querySelectorAll('button')].indexOf(button);
+    toggleSelection(button.dataset.removeCategory);
+    const buttons = list.querySelectorAll('button');
+    (buttons[Math.min(position, buttons.length - 1)] ?? send).focus();
+  });
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      category.value = tab.dataset.category;
+      if (!category.value) query.value = '';
+      filter();
+    });
+  }
+  document.querySelector('#catalog-reset').addEventListener('click', () => {
+    category.value = '';
+    query.value = '';
+    filter();
+    query.focus();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    filter();
+  });
+  form.addEventListener('input', filter);
+  send.addEventListener('click', event => {
+    if (selected.size) return;
+    event.preventDefault();
+    const visibleItem = [...cards.values()].find(item => !item.card.hidden);
+    (visibleItem?.button ?? query).focus();
+    listStatus.textContent = 'Use the heart button on a collection to add it to your inquiry.';
+  });
+  filter();
+  renderInquiry();
+  controls.hidden = false;
+})();

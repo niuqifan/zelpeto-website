@@ -3,123 +3,254 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fef8f2">
-  <title>Pet Enrichment Product Collections | ZELPETO</title>
-  <meta name="description" content="Explore ZELPETO’s talking buttons, snuffle mats, puzzle toys, lick mats, treat dispensers and training toys for wholesale and private-label projects.">
+  <meta name="theme-color" content="#fcf6ee">
+  <meta name="description" content="Browse ZELPETO wholesale pet enrichment toys. Explore six collections and build an inquiry for products, pricing and OEM customization.">
+  <title>Wholesale Pet Enrichment Toy Catalog | ZELPETO</title>
   <link rel="stylesheet" href="framework.css">
-  <link rel="stylesheet" href="buttons-only.css">
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="enrichment-home.css">
   <link rel="stylesheet" href="whatsapp-paw.css">
+  <link rel="stylesheet" href="lick-mats.css?v=1">
+  <link rel="stylesheet" href="oem-detail.css?v=1">
+  <link rel="stylesheet" href="product-catalog.css?v=1">
+  <script src="product-catalog.js?v=1" defer></script>
+  <script src="whatsapp-paw.js" defer></script>
 </head>
-<body>
-  <header class="enrichment-header" id="top">
+<body class="lick-page oem-detail-page product-catalog-page">
+  <svg class="enrichment-symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="lick-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 19v-9m9-5-9 5-9-5m4-2 9 5"/></symbol>
+    <symbol id="lick-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="lick-paw" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 15c4-2 4-5 8-5s4 3 8 5c4 4-2 7-5 5a6 6 0 0 0-6 0c-3 2-9-1-5-5Z"/><g fill="currentColor" stroke="none"><ellipse cx="4.5" cy="7.5" rx="2" ry="2.7"/><ellipse cx="10" cy="4.5" rx="2" ry="2.6"/><ellipse cx="15.4" cy="4.7" rx="2" ry="2.6"/><ellipse cx="20" cy="8" rx="2" ry="2.7"/></g></symbol>
+    <symbol id="lick-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Zm-4 10 3 3 5-5"/></symbol>
+    <symbol id="oem-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6m2 9-1 3h12"/><circle cx="9" cy="22" r="1"/><circle cx="18" cy="22" r="1"/></symbol>
+    <symbol id="oem-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m9 4-1 2-2 1-2 1v3l2 1 1 2-1 2 2 2 2-1 2 1 1 2h3l1-2 2-1 1-2-1-2 1-2 1-1V9l-2-1-1-2-2-1-2 1-2-1-1-2Z"/></symbol>
+    <symbol id="oem-stores" viewBox="0 0 24 24"><path d="M2 22h20V10h-6V2H8v20m3-16h2m-2 4h2m-2 4h2m-2 4h2M4 22v-9h4m10 0h2m-2 4h2"/></symbol>
+    <symbol id="oem-talk" viewBox="0 0 24 24"><path d="M21 10a8 8 0 0 1-8 8H9l-6 3 2-6a8 8 0 1 1 16-5ZM8 11h.01m4 0h.01m4 0h.01"/></symbol>
+    <symbol id="oem-truck" viewBox="0 0 24 24"><path d="M2 5h12v13H2Zm12 5h4l4 4v4h-8m-12-5h12"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="pack-stack" viewBox="0 0 24 24"><path d="m12 3 9 4-9 4-9-4 9-4Zm9 8-9 4-9-4m18 4-9 4-9-4"/></symbol>
+    <symbol id="catalog-grid-icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zm-11 11h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="catalog-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Zm13-1a6 6 0 0 1 0 8m3-10a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="catalog-puzzle" viewBox="0 0 24 24"><path d="M3 10h6V3h6v5a3 3 0 1 1 0 6v7H9v-4a3 3 0 1 0-6 0v4H1V10Zm20-3v8"/></symbol>
+    <symbol id="catalog-heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 7.4 5.7-.1 12 6.2c6.3-6.3 14 1.2 8.2 6.8Z"/></symbol>
+    <symbol id="catalog-bone" viewBox="0 0 24 24"><path d="m6 10 8-6c-.2-2 2-4 4-2.5 1 .7 1 1.6 1 2.5 2-.3 3.8.8 3.8 2.6s-2.2 3.2-4.3 2.4l-8 6c.9 2.2-.7 4.8-2.8 4.8-1.3 0-2.3-.9-2.7-2.2-1.8.4-3.6-.8-3.6-2.7C1.4 12.5 4 11 6 12Z"/></symbol>
+    <symbol id="catalog-tug" viewBox="0 0 24 24"><path d="M7 10h10m-10 4h10M3 6h4v12H3zm14 0h4v12h-4zM1 9h2m18 0h2M1 15h2m18 0h2"/></symbol>
+    <symbol id="catalog-search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="catalog-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15M5 8h3m-3 4h3m8-4h3m-3 4h3"/></symbol>
+    <symbol id="catalog-brain" viewBox="0 0 24 24"><path d="M12 5C9 0 3 4 4 8c-4 2-4 7 0 8 0 4 5 7 8 3 3 4 8 1 8-3 4-1 4-6 0-8 1-4-5-8-8-3Zm0 0v14M6 9c2 0 3 1 3 3m-4 3c2-1 3 0 3 2m10-8c-2 0-3 1-3 3m4 3c-2-1-3 0-3 2"/></symbol>
+    <symbol id="catalog-leaf" viewBox="0 0 24 24"><path d="M12 20C5 20 2 14 2 6c6 0 10 2 10 8 0-7 4-11 10-12 0 10-2 16-10 18Zm0 0v2m0-7 5-4m-5 6-5-5"/></symbol>
+    <symbol id="catalog-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 14c2 3 8 3 10 0M8 9h.01m8 0h.01"/></symbol>
+    <symbol id="catalog-target" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-9 1 0 0m5-1v4h4"/></symbol>
+    <symbol id="catalog-hour" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v3c0 3 3 5 5 6-2 1-5 3-5 6v3M17 3v3c0 3-3 5-5 6 2 1 5 3 5 6v3"/></symbol>
+    <symbol id="catalog-tools" viewBox="0 0 24 24"><path d="m3 3 4 1 2 4-3 2-3-3Zm6 5 10 11c2 2 0 4-2 2L7 10m6 0 6-7m-8 11-6 7c-1 1-4-1-3-2l7-6m7-8 4 4"/></symbol>
+  </svg>
+  <header class="enrichment-header lick-header oem-detail-header catalog-page-header" id="top">
     <div class="header-content">
-      <a href="index.html" class="enrichment-logo" aria-label="ZELPETO home" translate="no">
-        <img src="assets/home-reference/zelpeto-logo-original.webp" width="246" height="53" alt="ZELPETO">
-      </a>
+      <a href="index.html" class="enrichment-logo" aria-label="ZELPETO home" translate="no"><img src="assets/home-reference/zelpeto-logo-original.webp" width="246" height="53" alt="ZELPETO"></a>
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="products.html" aria-current="page">Products</a>
-        <a href="oem.html">OEM/ODM</a>
+        <details class="nav-dropdown">
+          <summary>Products</summary>
+          <div class="nav-popover">
+            <a href="products.html" aria-current="page">All Collections</a>
+            <a href="pet-buttons.html">Talking Buttons</a>
+            <a href="snuffle-mats.html">Snuffle Mats</a>
+            <a href="puzzle-toys.html">Puzzle Toys</a>
+            <a href="lick-mats.html">Lick Mats</a>
+            <a href="treat-dispensers.html">Treat Dispensers</a>
+            <a href="training-toys.html">Training Toys</a>
+          </div>
+        </details>
+        <a href="oem.html">OEM / ODM</a>
         <a href="packaging.html">Packaging</a>
         <a href="index.html#about">About Us</a>
+        <a href="guides.html">Learning Center</a>
         <a href="index.html#quote">Contact</a>
       </nav>
-      <div class="header-tools">
-        <a class="btn home-primary" href="index.html#quote">Get a Quote</a>
-      </div>
+      <div class="header-tools"><a class="btn lick-primary" href="index.html#quote" data-catalog-quote><svg class="lick-icon" aria-hidden="true"><use href="#lick-mail"></use></svg>Request a Quote</a></div>
     </div>
   </header>
-  <main class="enrichment-home">
-    <div class="enrichment-shell catalog-page">
-      <div class="catalog-intro">
-        <h1>Pet enrichment collections</h1>
-        <p>Choose a collection to see the product style and request samples, specs or a wholesale quote.</p>
-        <nav class="catalog-jumps" aria-label="Jump to a collection">
-          <a href="#talking-buttons">Talking Buttons</a>
-          <a href="#snuffle-mats">Snuffle Mats</a>
-          <a href="#puzzle-toys">Puzzle Toys</a>
-          <a href="#lick-mats">Lick Mats</a>
-          <a href="#treat-dispensers">Treat Dispensers</a>
-          <a href="#training-toys">Training Toys</a>
-        </nav>
+  <main class="lick-main catalog-main">
+    <section class="lick-hero catalog-hero" aria-labelledby="catalog-title">
+      <div class="lick-hero-art">
+        <img src="assets/catalog/hero.webp" srcset="assets/catalog/hero-900.webp 900w, assets/catalog/hero.webp 1706w" sizes="(max-width: 650px) 100vw, min(62vw,943px)" width="1706" height="922" fetchpriority="high" alt="Golden retriever and tabby cat with talking buttons, a sunflower snuffle mat, blue lick mat, treat dispenser and rope toy">
       </div>
-      <div class="catalog-collections">
-        <section class="catalog-collection" id="talking-buttons" aria-labelledby="talking-buttons-title">
-          <img src="assets/home-reference/collection-talking-buttons.webp" width="508" height="508" alt="Talking Buttons" loading="lazy">
-          <div class="catalog-collection-copy">
-            <h2 id="talking-buttons-title">Talking Buttons</h2>
-            <p>Recordable buttons and matching mats for everyday cues and simple training routines.</p>
-            <p>Choose a button style, a color assortment or a kit with matching mats.</p>
-            <div class="catalog-actions">
-              <a class="btn button-secondary" href="index.html?product=Small%20recording%20buttons#quote" aria-label="Inquire about Talking Buttons">Inquire about this collection</a>
-              <a class="btn home-primary" href="pet-buttons.html">Compare button models</a>
-            </div>
-          </div>
-        </section>
-        <section class="catalog-collection" id="snuffle-mats" aria-labelledby="snuffle-mats-title">
-          <img src="assets/home-reference/collection-snuffle-mats.webp" width="508" height="508" alt="Snuffle Mats" loading="lazy">
-          <div class="catalog-collection-copy">
-            <h2 id="snuffle-mats-title">Snuffle Mats</h2>
-            <p>Soft fabric mats with pockets and folds that let dogs sniff out hidden treats.</p>
-            <p>Ask about the available sizes, fabric colors and packaging for your range.</p>
-            <div class="catalog-actions">
-              <a class="btn home-primary" href="snuffle-mats.html">View snuffle mat styles</a>
-              <a class="btn button-secondary" href="index.html?product=Snuffle%20Mats#quote" aria-label="Inquire about Snuffle Mats">Inquire about this collection</a>
-            </div>
-          </div>
-        </section>
-        <section class="catalog-collection" id="puzzle-toys" aria-labelledby="puzzle-toys-title">
-          <img src="assets/home-reference/collection-puzzle-toys.webp" width="508" height="508" alt="Puzzle Toys" loading="lazy">
-          <div class="catalog-collection-copy">
-            <h2 id="puzzle-toys-title">Puzzle Toys</h2>
-            <p>Interactive feeders with sliding covers that dogs can move to uncover treats.</p>
-            <p>Tell us which difficulty level, size and color you are looking for.</p>
-            <div class="catalog-actions">
-              <a class="btn home-primary" href="puzzle-toys.html">View puzzle toy styles</a>
-              <a class="btn button-secondary" href="index.html?product=Puzzle%20Toys#quote" aria-label="Inquire about Puzzle Toys">Inquire about this collection</a>
-            </div>
-          </div>
-        </section>
-        <section class="catalog-collection" id="lick-mats" aria-labelledby="lick-mats-title">
-          <img src="assets/home-reference/collection-lick-mats.webp" width="508" height="508" alt="Lick Mats" loading="lazy">
-          <div class="catalog-collection-copy">
-            <h2 id="lick-mats-title">Lick Mats</h2>
-            <p>Textured mats for spreading soft treats and adding variety to feeding routines.</p>
-            <p>Ask about shapes, surface patterns, materials and packaging.</p>
-            <div class="catalog-actions">
-              <a class="btn home-primary" href="lick-mats.html">View lick mat styles</a>
-              <a class="btn button-secondary" href="index.html?product=Lick%20Mats#quote" aria-label="Inquire about Lick Mats">Inquire about this collection</a>
-            </div>
-          </div>
-        </section>
-        <section class="catalog-collection" id="treat-dispensers" aria-labelledby="treat-dispensers-title">
-          <img src="assets/home-reference/collection-treat-dispensers.webp" width="508" height="508" alt="Treat Dispensers" loading="lazy">
-          <div class="catalog-collection-copy">
-            <h2 id="treat-dispensers-title">Treat Dispensers</h2>
-            <p>Rollable toys that release treats as pets push and play with them.</p>
-            <p>Share your preferred toy size and treat type so we can discuss suitable options.</p>
-            <div class="catalog-actions">
-              <a class="btn home-primary" href="treat-dispensers.html">View treat dispenser styles</a>
-              <a class="btn button-secondary" href="index.html?product=Treat%20Dispensers#quote" aria-label="Inquire about Treat Dispensers">Inquire about this collection</a>
-            </div>
-          </div>
-        </section>
-        <section class="catalog-collection" id="training-toys" aria-labelledby="training-toys-title">
-          <img src="assets/home-reference/collection-training-toys.webp" width="508" height="508" alt="Training Toys" loading="lazy">
-          <div class="catalog-collection-copy">
-            <h2 id="training-toys-title">Training Toys</h2>
-            <p>Soft toys and rope toys for guided play, rewards and interactive training.</p>
-            <p>Ask about available designs, size options and branded packaging.</p>
-            <div class="catalog-actions">
-              <a class="btn home-primary" href="training-toys.html">View training toy styles</a>
-              <a class="btn button-secondary" href="index.html?product=Training%20Toys#quote" aria-label="Inquire about Training Toys">Inquire about this collection</a>
-            </div>
-          </div>
-        </section>
+      <div class="lick-hero-inner">
+        <div class="catalog-hero-tag"><span>Product Catalog</span><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg></div>
+        <h1 id="catalog-title">Wholesale Pet<br>Enrichment Toys</h1>
+        <p>Explore our full range of interactive, training and enrichment toys for dogs and cats.</p>
+        <ul class="catalog-hero-points" aria-label="Wholesale services">
+          <li><svg class="lick-icon" aria-hidden="true"><use href="#oem-stores"></use></svg><span>Wholesale<br>Supply</span></li>
+          <li><svg class="lick-icon" aria-hidden="true"><use href="#pack-stack"></use></svg><span>OEM / ODM<br>Customization</span></li>
+          <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-shield"></use></svg><span>Quality<br>Review</span></li>
+        </ul>
       </div>
+      <svg class="catalog-wave" viewBox="0 0 1024 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C137 30 224 99 423 95H773C881 89 949 62 1024 0V96H0Z"/></svg>
+    </section>
+
+    <div class="catalog-frame catalog-controls" id="catalog-controls" hidden>
+      <div class="catalog-categories" role="group" aria-label="Filter by product category">
+          <button type="button" data-category="" aria-pressed="true"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-grid-icon"></use></svg><span>All Products</span></button>
+          <button type="button" data-category="talking-buttons" aria-pressed="false"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-volume"></use></svg><span>Talking<br>Buttons</span></button>
+          <button type="button" data-category="snuffle-mats" aria-pressed="false"><svg class="lick-icon" aria-hidden="true"><use href="#oem-gear"></use></svg><span>Snuffle<br>Mats</span></button>
+          <button type="button" data-category="puzzle-toys" aria-pressed="false"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-puzzle"></use></svg><span>Puzzle<br>Toys</span></button>
+          <button type="button" data-category="lick-mats" aria-pressed="false"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg><span>Lick<br>Mats</span></button>
+          <button type="button" data-category="treat-dispensers" aria-pressed="false"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-bone"></use></svg><span>Treat<br>Dispensers</span></button>
+          <button type="button" data-category="training-toys" aria-pressed="false"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-tug"></use></svg><span>Training<br>Toys</span></button>
+      </div>
+      <form class="catalog-search" id="catalog-search" role="search">
+        <label class="catalog-input"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-search-icon"></use></svg><input type="search" name="query" maxlength="100" aria-label="Search products" placeholder="Search products (e.g. talking buttons, snuffle mat, lick mat...)"></label>
+        <select name="category" aria-label="Product type">
+            <option value="">All Types</option>
+            <option value="talking-buttons">Talking Buttons &amp; Training Mats</option>
+            <option value="snuffle-mats">Snuffle Mats</option>
+            <option value="puzzle-toys">Puzzle Toys</option>
+            <option value="lick-mats">Lick Mats</option>
+            <option value="treat-dispensers">Treat Dispensers</option>
+            <option value="training-toys">Training Toys</option>
+        </select>
+        <button class="btn lick-primary" type="submit">Search</button>
+      </form>
+      <p class="catalog-sr-only" id="catalog-results-status" role="status"></p>
     </div>
+
+    <section class="catalog-frame catalog-grid" id="catalog-grid" aria-label="Product collections">
+      <article class="catalog-tile" id="talking-buttons" data-keywords="recordable speech sound talking voice cue button kits mat training" data-quote-product="Buttons and mats together" aria-labelledby="talking-buttons-title">
+        <div class="catalog-tile-art">
+          <img src="assets/catalog/talking-buttons.webp" width="641" height="374" alt="Four black-base paw-print buttons in front of a blue textured mat" loading="lazy">
+          <h2 id="talking-buttons-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-volume"></use></svg>Talking Buttons &amp; Training Mats</h2>
+        </div>
+        <div class="catalog-tile-body">
+          <p>Pet communication and training solutions.</p>
+          <ul aria-label="Uses and features">
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#oem-talk"></use></svg><span>Communication</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-book"></use></svg><span>Training</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-brain"></use></svg><span>Mental Stimulation</span></li>
+          </ul>
+          <div class="catalog-card-actions">
+            <a class="btn lick-secondary" href="pet-buttons.html" aria-label="View products in Talking Buttons &amp; Training Mats">View Products <span aria-hidden="true">→</span></a>
+            <button type="button" class="catalog-save" aria-label="Include Talking Buttons &amp; Training Mats in inquiry list" aria-pressed="false" data-catalog-save><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="catalog-tile" id="snuffle-mats" data-keywords="sniffing foraging enrichment mat fabric sunflower slow feeding" data-quote-product="Snuffle Mats" aria-labelledby="snuffle-mats-title">
+        <div class="catalog-tile-art">
+          <img src="assets/catalog/snuffle-mats.webp" width="641" height="374" alt="Yellow and green sunflower-shaped fleece snuffle mat" loading="lazy">
+          <h2 id="snuffle-mats-title"><svg class="lick-icon" aria-hidden="true"><use href="#oem-gear"></use></svg>Snuffle Mats</h2>
+        </div>
+        <div class="catalog-tile-body">
+          <p>Encourage natural foraging and sniffing.</p>
+          <ul aria-label="Uses and features">
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-leaf"></use></svg><span>Foraging</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-brain"></use></svg><span>Enrichment</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-smile"></use></svg><span>Sniffing Play</span></li>
+          </ul>
+          <div class="catalog-card-actions">
+            <a class="btn lick-secondary" href="snuffle-mats.html" aria-label="View products in Snuffle Mats">View Products <span aria-hidden="true">→</span></a>
+            <button type="button" class="catalog-save" aria-label="Include Snuffle Mats in inquiry list" aria-pressed="false" data-catalog-save><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="catalog-tile" id="puzzle-toys" data-keywords="brain puzzle feeder mental game sliding rotate maze enrichment" data-quote-product="Puzzle Toys" aria-labelledby="puzzle-toys-title">
+        <div class="catalog-tile-art">
+          <img src="assets/catalog/puzzle-toys.webp" width="641" height="374" alt="Blue round puzzle feeder with yellow sliding covers and treats" loading="lazy">
+          <h2 id="puzzle-toys-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-puzzle"></use></svg>Puzzle Toys</h2>
+        </div>
+        <div class="catalog-tile-body">
+          <p>Challenge pets with interactive puzzles.</p>
+          <ul aria-label="Uses and features">
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-brain"></use></svg><span>Brain Training</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-target"></use></svg><span>Problem Solving</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>Slow Feeding</span></li>
+          </ul>
+          <div class="catalog-card-actions">
+            <a class="btn lick-secondary" href="puzzle-toys.html" aria-label="View products in Puzzle Toys">View Products <span aria-hidden="true">→</span></a>
+            <button type="button" class="catalog-save" aria-label="Include Puzzle Toys in inquiry list" aria-pressed="false" data-catalog-save><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="catalog-tile" id="lick-mats" data-keywords="licking mat silicone suction feeder texture surfaces food spread" data-quote-product="Lick Mats" aria-labelledby="lick-mats-title">
+        <div class="catalog-tile-art">
+          <img src="assets/catalog/lick-mats.webp" width="641" height="374" alt="Pink paw-shaped lick mat beside a blue heart-shaped lick mat" loading="lazy">
+          <h2 id="lick-mats-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg>Lick Mats</h2>
+        </div>
+        <div class="catalog-tile-body">
+          <p>Textured surfaces for licking and slow feeding.</p>
+          <ul aria-label="Uses and features">
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-leaf"></use></svg><span>Calming Play</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#pack-stack"></use></svg><span>Textured Surfaces</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>Slow Feeding</span></li>
+          </ul>
+          <div class="catalog-card-actions">
+            <a class="btn lick-secondary" href="lick-mats.html" aria-label="View products in Lick Mats">View Products <span aria-hidden="true">→</span></a>
+            <button type="button" class="catalog-save" aria-label="Include Lick Mats in inquiry list" aria-pressed="false" data-catalog-save><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="catalog-tile" id="treat-dispensers" data-keywords="kibble food treat ball roll wobble snack dispenser feeder acorn slow" data-quote-product="Treat Dispensers" aria-labelledby="treat-dispensers-title">
+        <div class="catalog-tile-art">
+          <img src="assets/catalog/treat-dispensers.webp" width="641" height="374" alt="Orange treat ball and blue treat dispenser with kibble" loading="lazy">
+          <h2 id="treat-dispensers-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-bone"></use></svg>Treat Dispensers</h2>
+        </div>
+        <div class="catalog-tile-body">
+          <p>Dispense treats and keep playtime engaging.</p>
+          <ul aria-label="Uses and features">
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-hour"></use></svg><span>Slow Feeding</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>More Movement</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-brain"></use></svg><span>Interactive Play</span></li>
+          </ul>
+          <div class="catalog-card-actions">
+            <a class="btn lick-secondary" href="treat-dispensers.html" aria-label="View products in Treat Dispensers">View Products <span aria-hidden="true">→</span></a>
+            <button type="button" class="catalog-save" aria-label="Include Treat Dispensers in inquiry list" aria-pressed="false" data-catalog-save><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="catalog-tile" id="training-toys" data-keywords="tug rope rabbit crocodile dog plush play exercise reward training chew" data-quote-product="Training Toys" aria-labelledby="training-toys-title">
+        <div class="catalog-tile-art">
+          <img src="assets/catalog/training-toys.webp" width="641" height="374" alt="Green plush crocodile, gray plush rabbit and orange-and-cream tug rope" loading="lazy">
+          <h2 id="training-toys-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-tug"></use></svg>Training Toys</h2>
+        </div>
+        <div class="catalog-tile-body">
+          <p>Toys for training, exercise and bonding.</p>
+          <ul aria-label="Uses and features">
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-tug"></use></svg><span>Interaction</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>Exercise</span></li>
+            <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg><span>Bonding</span></li>
+          </ul>
+          <div class="catalog-card-actions">
+            <a class="btn lick-secondary" href="training-toys.html" aria-label="View products in Training Toys">View Products <span aria-hidden="true">→</span></a>
+            <button type="button" class="catalog-save" aria-label="Include Training Toys in inquiry list" aria-pressed="false" data-catalog-save><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <div class="catalog-empty" id="catalog-empty" hidden>
+        <p>No collections match your search.</p>
+        <button type="button" class="btn lick-secondary" id="catalog-reset">Show all products</button>
+      </div>
+    </section>
+
+    <ul class="catalog-frame catalog-trade" aria-label="Wholesale support">
+      <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-box"></use></svg><span>MOQ by Product</span></li>
+      <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-tools"></use></svg><span>OEM / ODM Support</span></li>
+      <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-shield"></use></svg><span>Quality Review</span></li>
+      <li><svg class="lick-icon" aria-hidden="true"><use href="#oem-truck"></use></svg><span>Global Shipping</span></li>
+    </ul>
+
+    <section class="catalog-inquiry" id="catalog-inquiry" aria-labelledby="catalog-inquiry-title">
+      <img src="assets/catalog/pets.webp" alt="" width="780" height="520" loading="lazy">
+      <div class="catalog-inquiry-copy">
+        <h2 id="catalog-inquiry-title">Build Your Product Collection</h2>
+        <p>Select multiple products and send us an inquiry for pricing, MOQ and customization options.</p>
+        <a class="btn lick-primary" id="catalog-send" href="index.html#quote"><svg class="lick-icon" aria-hidden="true"><use href="#lick-mail"></use></svg>Add to Inquiry <span aria-hidden="true">→</span></a>
+        <svg class="catalog-inquiry-arrow" viewBox="0 0 96 39" aria-hidden="true"><path d="M2 26c33 16 58 7 88-17" stroke-dasharray="6 5"/><path d="m78 8 14-3-5 14"/></svg>
+      </div>
+      <div class="catalog-list">
+        <h3><svg class="lick-icon" aria-hidden="true"><use href="#oem-cart"></use></svg><span>Inquiry List (<span id="catalog-count">0</span>)</span></h3>
+        <p class="catalog-list-hint" id="catalog-list-hint">Add products to your inquiry and get a customized quote.</p>
+        <ul id="catalog-selection" aria-label="Selected collections" hidden></ul>
+        <a class="catalog-sample" href="index.html?inquiry_type=Sample+request#quote" id="catalog-sample" hidden>Request a Sample</a>
+        <p class="catalog-sr-only" id="catalog-list-status" role="status"></p>
+      </div>
+    </section>
   </main>
   <footer class="enrichment-footer" id="contact">
     <div class="enrichment-shell footer-row">
@@ -149,6 +280,5 @@
   <aside class="floating-contact" aria-label="Quick contact">
     <a class="catalog-fab" href="index.html?inquiry_type=Catalog%20%26%20pricing%20request#quote">Get Catalog &amp; Pricing</a>
   </aside>
-  <script src="whatsapp-paw.js" defer></script>
 </body>
 </html>
