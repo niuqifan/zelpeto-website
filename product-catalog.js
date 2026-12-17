@@ -13,7 +13,7 @@
   const send = document.querySelector('#catalog-send');
   const sample = document.querySelector('#catalog-sample');
   const quote = document.querySelector('[data-catalog-quote]');
-  const storageKey = 'zelpeto.catalog.inquiry';
+  const inquiry = window.ZelpetoInquiry;
   const cards = new Map([...grid.querySelectorAll('.catalog-tile')].map(card => {
     const title = card.querySelector('h2').textContent.trim();
     return [card.id, {
@@ -24,14 +24,7 @@
       button: card.querySelector('[data-catalog-save]'),
     }];
   }));
-  const selected = new Set();
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(saved)) saved.filter(id => cards.has(id)).forEach(id => selected.add(id));
-  } catch {
-    // Keep selections available for this visit if storage is unavailable.
-  }
+  let selected = new Set(inquiry.read().map(item => item.id));
 
   function filter() {
     const terms = query.value.toLowerCase().match(/[a-z0-9]+/g) || [];
@@ -81,22 +74,21 @@
       row.append(title, remove);
       return row;
     }));
-    quote.href = inquiryHref(items, 'Wholesale quote');
-    send.href = items.length ? quote.href : '#catalog-grid';
+    quote.href = items.length ? 'inquiry-list.html' : inquiryHref(items, 'Wholesale quote');
+    send.href = items.length ? 'inquiry-list.html' : '#catalog-grid';
     sample.href = inquiryHref(items, 'Sample request');
   }
 
   function toggleSelection(id) {
-    const removed = selected.delete(id);
-    if (!removed) selected.add(id);
+    let removed;
+    const rows = inquiry.change(items => {
+      removed = items.some(item => item.id === id);
+      return removed ? items.filter(item => item.id !== id) : [...items, { id }];
+    });
+    selected = new Set(rows.map(item => item.id));
     renderInquiry();
     listStatus.textContent = cards.get(id).title + (removed ? ' removed. ' : ' added. ') +
       selected.size + (selected.size === 1 ? ' collection selected.' : ' collections selected.');
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...selected]));
-    } catch {
-      // Selection still works without storage.
-    }
   }
 
   for (const [id, item] of cards) item.button.addEventListener('click', () => toggleSelection(id));
@@ -132,6 +124,14 @@
     const visibleItem = [...cards.values()].find(item => !item.card.hidden);
     (visibleItem?.button ?? query).focus();
     listStatus.textContent = 'Use the heart button on a collection to add it to your inquiry.';
+  });
+  function syncSelection() {
+    selected = new Set(inquiry.read().map(item => item.id));
+    renderInquiry();
+  }
+  window.addEventListener('pageshow', syncSelection);
+  window.addEventListener('storage', event => {
+    if (event.key === inquiry.key || event.key === null) syncSelection();
   });
   filter();
   renderInquiry();
