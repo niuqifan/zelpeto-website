@@ -36,11 +36,13 @@
 
     const params = new URLSearchParams({
       inquiry_type: 'Sample request',
+      sample_type: 'custom',
+      collection: 'custom-packaging',
       product: fields.product.value,
       detail_configuration: details,
     });
     if (estimate()) params.set('quantity', estimate());
-    sample.href = 'index.html?' + params + '#quote';
+    sample.href = 'sample-request.html?' + params + '#sample-form';
 
     const message = 'Hello ZELPETO, I’d like to discuss custom packaging and brand cards.';
     whatsapp.href = 'https://wa.me/' + whatsappNumber +

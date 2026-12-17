@@ -19,11 +19,12 @@ function updateInquiryLinks() {
   if (selectedCustomizations.size) details.push('Customization: ' + [...selectedCustomizations].join(', '));
 
   for (const link of inquiryLinks) {
-    const url = new URL('index.html', location.href);
+    const sample = link.dataset.snuffleInquiry === 'Sample request';
+    const url = new URL(sample ? 'sample-request.html' : 'index.html', location.href);
     url.searchParams.set('product', 'Snuffle Mats');
     url.searchParams.set('inquiry_type', link.dataset.snuffleInquiry);
     if (details.length) url.searchParams.set('detail_configuration', details.join('\n'));
-    url.hash = 'quote';
+    url.hash = sample ? 'sample-form' : 'quote';
     link.href = url;
   }
 }

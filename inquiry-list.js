@@ -202,9 +202,26 @@
     }
     if (!files.reportValidity()) return;
     const channel = event.submitter?.value;
-    const type = channel === 'sample' ? 'Combined sample request' : 'Combined wholesale quote';
     const attachments = [...files.files].map(file => file.name.replace(/[\r\n]+/g, ' '));
     const note = form.elements.requirements.value.trim();
+    if (channel === 'sample') {
+      const params = store.sampleParams(included);
+      const details = [
+        params.get('detail_configuration'),
+        note && 'Additional requirements: ' + note,
+        attachments.length && 'Reference files to attach: ' + attachments.join(', '),
+      ].filter(Boolean).join('\n\n');
+      try {
+        sessionStorage.setItem('zelpeto.sample.handoff', details);
+        params.set('handoff', 'list');
+        params.delete('detail_configuration');
+      } catch {
+        params.set('detail_configuration', details);
+      }
+      location.href = 'sample-request.html?' + params + '#sample-form';
+      return;
+    }
+    const type = 'Combined wholesale quote';
     const message = [
       'Hello ZELPETO,',
       'I would like a ' + type.toLowerCase() + ' for these product collections.',

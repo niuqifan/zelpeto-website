@@ -76,7 +76,7 @@
     }));
     quote.href = items.length ? 'inquiry-list.html' : inquiryHref(items, 'Wholesale quote');
     send.href = items.length ? 'inquiry-list.html' : '#catalog-grid';
-    sample.href = inquiryHref(items, 'Sample request');
+    sample.href = 'sample-request.html?' + inquiry.sampleParams(inquiry.read()) + '#sample-form';
   }
 
   function toggleSelection(id) {

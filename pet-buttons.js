@@ -105,7 +105,8 @@ function describeColors(state) {
 }
 
 function inquiryUrl(link, state) {
-  const url = new URL('index.html', location.href);
+  const sample = link.dataset.detailInquiry === 'Sample request';
+  const url = new URL(sample ? 'sample-request.html' : 'index.html', location.href);
   const hasMats = state.compatible && state.mats > 0;
   url.searchParams.set('product', hasMats ? 'Buttons and mats together' : models[state.model].inquiry);
   url.searchParams.set('inquiry_type', link.dataset.detailInquiry);
@@ -118,7 +119,7 @@ function inquiryUrl(link, state) {
     'Full kit: ' + (state.full ? 'Yes (please confirm included accessories)' : 'No'),
   ].filter(Boolean);
   url.searchParams.set('detail_configuration', config.join('\n'));
-  url.hash = 'quote';
+  url.hash = sample ? 'sample-form' : 'quote';
   return url;
 }
 

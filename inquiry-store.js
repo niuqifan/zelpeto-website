@@ -88,5 +88,21 @@
     return memory.map(row => ({ ...row }));
   }
 
-  window.ZelpetoInquiry = { key, products, read, change };
+  function sampleParams(rows) {
+    const params = new URLSearchParams({ inquiry_type: 'Sample request' });
+    const quantity = rows.reduce((sum, row) => sum + (row.quantity || 0), 0);
+    for (const row of rows) params.append('collection', row.id);
+    if (quantity > 0 && quantity <= 99999999 && rows.every(row => row.quantity !== null)) {
+      params.set('quantity', String(quantity));
+    }
+    if (rows.some(row => row.customized)) params.set('sample_type', 'custom');
+    if (rows.length) {
+      params.set('detail_configuration', rows.map(row => products[row.id].collection +
+        '\nEstimated order quantity: ' + (row.quantity ?? 'To discuss') +
+        '\nCustomization: ' + (row.customized ? 'Requested' : 'Standard options')).join('\n\n'));
+    }
+    return params;
+  }
+
+  window.ZelpetoInquiry = { key, products, read, change, sampleParams };
 })();
