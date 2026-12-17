@@ -15,7 +15,8 @@
     text: (card.querySelector('h3').textContent + ' ' + card.dataset.terms).toLowerCase(),
     latest: card.hasAttribute('data-latest'),
   }));
-  let category = '';
+  const requested = new URLSearchParams(location.search).get('category');
+  let category = tabs.some(tab => tab.dataset.learnCategory === requested) ? requested : '';
   let showAll = location.hash === '#articles';
 
   function showArticles() {
