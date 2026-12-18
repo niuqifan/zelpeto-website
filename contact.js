@@ -101,6 +101,7 @@
     draftStatus.textContent = attachments.length ?
       'Review the email draft and attach your selected files before sending.' :
       'Review and send the inquiry from your email app.';
+    draftStatus.insertAdjacentHTML('beforeend', ' <a href="thank-you.html">What happens after I send it?</a>');
     draft.click();
   });
 })();

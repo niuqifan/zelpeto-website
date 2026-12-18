@@ -245,6 +245,7 @@
     sendStatus.hidden = false;
     sendStatus.textContent = 'Review your inquiry in ' + (channel === 'whatsapp' ? 'WhatsApp' : 'your email app') + ' before sending.' +
       (attachments.length ? ' Attach the selected files there.' : '');
+    sendStatus.insertAdjacentHTML('beforeend', ' <a href="thank-you.html">What happens after I send it?</a>');
   });
 
   function sync() {

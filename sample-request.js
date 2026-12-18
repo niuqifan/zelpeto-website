@@ -106,7 +106,7 @@
     if (Object.hasOwn(productNames, id)) selected.add(id);
   }
   for (const id of params.getAll('collection')) {
-    addCollection(id);
+    addCollection(id === 'recordable-buttons' ? 'talking-buttons' : id);
     if (id === 'talking-buttons') addCollection('training-mats');
   }
   const matchingProduct = Object.keys(productNames).find(id => productNames[id].toLowerCase() === product.toLowerCase());
@@ -173,5 +173,6 @@
     status.hidden = false;
     status.textContent = 'Review the sample request in your email app before sending.' +
       (files.length ? ' Attach the selected files there.' : '');
+    status.insertAdjacentHTML('beforeend', ' <a href="thank-you.html">What happens after I send it?</a>');
   });
 })();

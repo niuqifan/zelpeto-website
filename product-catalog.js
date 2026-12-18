@@ -52,8 +52,12 @@
     return 'index.html?' + params + '#quote';
   }
 
+  function selectedItem(id) {
+    return cards.get(id) ?? inquiry.products[id];
+  }
+
   function renderInquiry() {
-    const items = [...selected].map(id => cards.get(id));
+    const items = [...selected].map(selectedItem);
     count.textContent = String(items.length);
     listHint.hidden = items.length > 0;
     list.hidden = !items.length;
@@ -62,7 +66,7 @@
       item.button.setAttribute('aria-pressed', String(selected.has(id)));
     }
     list.replaceChildren(...[...selected].map(id => {
-      const item = cards.get(id);
+      const item = selectedItem(id);
       const row = document.createElement('li');
       const title = document.createElement('span');
       title.textContent = item.title;
@@ -87,8 +91,8 @@
     });
     selected = new Set(rows.map(item => item.id));
     renderInquiry();
-    listStatus.textContent = cards.get(id).title + (removed ? ' removed. ' : ' added. ') +
-      selected.size + (selected.size === 1 ? ' collection selected.' : ' collections selected.');
+    listStatus.textContent = selectedItem(id).title + (removed ? ' removed. ' : ' added. ') +
+      selected.size + (selected.size === 1 ? ' item selected.' : ' items selected.');
   }
 
   for (const [id, item] of cards) item.button.addEventListener('click', () => toggleSelection(id));

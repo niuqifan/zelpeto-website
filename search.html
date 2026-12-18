@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#fff9f2">
+  <title>Search Products and Articles | ZELPETO</title>
+  <link rel="stylesheet" href="framework.css">
+  <link rel="stylesheet" href="button-home.css">
+  <link rel="stylesheet" href="enrichment-home.css">
+  <link rel="stylesheet" href="whatsapp-paw.css">
+  <link rel="stylesheet" href="lick-mats.css">
+  <link rel="stylesheet" href="oem-detail.css">
+  <link rel="stylesheet" href="service-pages.css">
+  <script src="inquiry-store.js?v=3" defer></script>
+  <script src="search.js" defer></script>
+  <script src="service-pages.js" defer></script>
+  <script src="whatsapp-paw.js" defer></script>
+</head>
+<body class="service-page results-page">
+  <header class="enrichment-header lick-header oem-detail-header service-header" id="top">
+    <div class="header-content">
+      <a href="index.html" class="enrichment-logo" aria-label="ZELPETO home" translate="no"><img src="assets/home-reference/zelpeto-logo-original.webp" width="246" height="53" alt="ZELPETO"></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-dropdown">
+          <summary>Products</summary>
+          <div class="nav-popover">
+            <a href="products.html">All Collections</a>
+            <a href="search.html">Search Products &amp; Articles</a>
+            <a href="inquiry-list.html">My Inquiry List</a>
+            <a href="sample-request.html">Request a Sample</a>
+            <a href="faq.html">Buyer FAQ</a>
+            <a href="pet-buttons.html">Talking Buttons</a>
+            <a href="snuffle-mats.html">Snuffle Mats</a>
+            <a href="puzzle-toys.html">Puzzle Toys</a>
+            <a href="lick-mats.html">Lick Mats</a>
+            <a href="treat-dispensers.html">Treat Dispensers</a>
+            <a href="training-toys.html">Training Toys</a>
+          </div>
+        </details>
+        <a href="oem.html">OEM / ODM</a>
+        <a href="packaging.html">Packaging</a>
+        <a href="index.html#about">About Us</a>
+        <a href="guides.html">Learning Center</a>
+        <a href="inquiry.html">Contact</a>
+      </nav>
+      <div class="header-tools"><a class="btn lick-primary" href="inquiry.html?inquiry_type=Wholesale+quote#send-inquiry">Request a Quote</a></div>
+    </div>
+  </header>
+  <main class="service-main results-main">
+    <div class="results-wrap">
+      <nav aria-label="Breadcrumb" class="results-path"><a href="index.html">Home</a><span>/</span><span aria-current="page">Search</span></nav>
+      <h1>Search Results</h1>
+    <form role="search" class="service-search" action="search.html" method="get">
+      <label><svg class="service-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg><input type="search" name="q" placeholder="Search products or articles..." aria-label="Search products or articles" maxlength="100" autocomplete="off"></label>
+      <button type="button" class="clear-search" aria-label="Clear search" hidden><svg class="service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></button>
+      <button class="service-btn solid" type="submit">Search</button>
+    </form>
+      <div class="results-scopes" role="group" aria-label="Show results">
+        <button type="button" data-scope="all" aria-pressed="true">All</button>
+        <button type="button" data-scope="products" aria-pressed="false">Products</button>
+        <button type="button" data-scope="articles" aria-pressed="false">Articles</button>
+      </div>
+      <p class="service-sr" role="status" id="result-count"></p>
+      <noscript><p>Enable JavaScript to search or browse the <a href="products.html">product catalog</a> and <a href="guides.html">Learning Center</a>.</p></noscript>
+      <div class="results-layout">
+        <aside class="results-sidebar" aria-label="Product filters">
+          <div class="filter-panel">
+            <h2>Filter results</h2>
+            <fieldset><legend>Product categories</legend><div id="result-categories"></div></fieldset>
+            <button class="service-link" type="button" id="clear-filters">Clear filters</button>
+          </div>
+          <div class="source-help"><h2>Need help sourcing?</h2>
+            <p>Tell us what you’re looking for, and our team will help you find the right solutions for your business.</p>
+            <a href="inquiry.html#send-inquiry" class="service-btn">Contact Us</a>
+          </div>
+        </aside>
+        <section aria-labelledby="found-products" class="product-results">
+          <div class="results-title">
+            <h2 id="found-products">Products</h2>
+            <button type="button" class="service-link" data-more="products">View all products</button>
+            <select aria-label="Sort products" id="result-sort">
+              <option value="relevance">Relevance</option><option value="asc">Name A–Z</option><option value="desc">Name Z–A</option>
+            </select>
+          </div>
+          <div id="product-grid" class="results-grid"></div>
+          <p class="no-matches" id="no-products" hidden>No products match this search. Try another keyword or clear the filters.</p>
+        </section>
+      </div>
+      <section aria-labelledby="found-articles" class="article-results">
+        <div class="results-title"><h2 id="found-articles">Articles</h2>
+          <button type="button" class="service-link" data-more="articles">View all articles</button>
+        </div>
+        <div id="article-grid" class="results-grid"></div>
+        <p class="no-matches" id="no-articles" hidden>No articles match your search. Try another keyword or <a href="guides.html">browse the Learning Center</a>.</p>
+      </section>
+      <section class="results-footer">
+        <h2>Can’t find what you’re looking for?</h2>
+        <p>Let us know your requirements, and our team will recommend suitable products for your business.</p>
+        <a class="service-btn solid" href="inquiry.html#send-inquiry">Contact Our Team</a>
+      </section>
+    </div>
+    <template id="product-result">
+      <article class="search-card">
+        <a class="card-preview"><img alt=""><p></p><h3></h3></a>
+        <div><a class="service-link">View Details</a><button class="service-btn" type="button">Add to Inquiry</button></div>
+      </article>
+    </template>
+    <template id="article-result">
+      <a class="search-card"><img alt=""><h3></h3><p></p><span class="service-link">Read article</span></a>
+    </template>
+  </main>
+  <footer class="enrichment-footer" id="contact">
+    <div class="enrichment-shell footer-row">
+      <div class="footer-group footer-intro">
+        <a href="index.html#top" class="footer-brand" translate="no">ZELPETO</a>
+        <p>Pet enrichment toys for brands, retailers and distributors. Wholesale and OEM/ODM inquiries are welcome.</p>
+      </div>
+      <div class="footer-group">
+        <h2 id="footer-links-title">Quick Links</h2>
+        <nav aria-labelledby="footer-links-title">
+          <a href="products.html">Product Collections</a>
+          <a href="pet-buttons.html">Talking Buttons</a>
+          <a href="oem.html">OEM / ODM</a>
+          <a href="index.html#about">About Us</a>
+          <a href="faq.html">Buyer FAQ</a>
+        </nav>
+      </div>
+      <div class="footer-group">
+        <h2>Contact Us</h2>
+        <ul class="footer-contacts">
+          <li><a href="mailto:niuqifan764@gmail.com">niuqifan764@gmail.com</a></li>
+          <li><a href="tel:+8617629173592">+86 176 2917 3592</a></li>
+          <li><a href="https://wa.me/8617629173592" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <aside class="floating-contact" aria-label="Quick contact"></aside>
+</body>
+</html>

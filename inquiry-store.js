@@ -45,6 +45,43 @@
     },
   };
 
+  // A search hit can be requested independently of its parent collection.
+  const models = [
+    ["recordable", "Recordable Talking Buttons", "talking-buttons", "site-services/recordable", "style-title", "voice speech communication sound train training dog cat white base"],
+    ["mats", "Matching Training Mats", "talking-buttons", "site-services/mats", "matching-mats", "interlocking hexagon tiles small buttons communication"],
+    ["garden", "Garden Snuffle Mat", "snuffle-mats", "site-services/garden", "garden", "scent sniff nose work slow feeding foraging training enrichment"],
+    ["sliding", "Interactive Puzzle Toy", "puzzle-toys", "site-services/sliding", "sliding", "training sliding puzzle toy hide food enrichment"],
+    ["ring", "E-TPU Pull Ring", "training-toys", "site-services/ring", "ring", "pull tug chew fetch training"],
+    ["cherry", "Cherry Knot Tug Toy", "training-toys", "site-services/cherry", "cherry", "rope tug play training"],
+    ["rose", "Rose Slow Feeder Mat", "lick-mats", "lick-mats/rose", "rose", "flower silicone slow feeding"],
+    ["pinecone", "Pinecone Treat Toy", "treat-dispensers", "treat-dispensers/pinecone", "pinecone", "pine cone kibble slow feeding"],
+    ["carrot", "Carrot Field Snuffle Mat", "snuffle-mats", "snuffle-mats/style-carrot", "carrot", "foldable foraging scent sniff"],
+    ["sunflower", "Sunflower Snuffle Mat", "snuffle-mats", "snuffle-mats/style-sunflower", "sunflower", "round flower foraging sniff"],
+    ["rotating", "Rotating Puzzle Toy", "puzzle-toys", "puzzle-toys/rotating", "rotating", "turn honeycomb slow feeding"],
+    ["maze", "Maze Puzzle Toy", "puzzle-toys", "puzzle-toys/maze", "maze", "tunnel interactive foraging"],
+    ["multi", "Multi-Function Feeder Mat", "lick-mats", "lick-mats/multifunction", "multifunction", "bowl texture slow feeding silicone"],
+    ["shapes", "Fun Shape Lick Mats", "lick-mats", "lick-mats/shapes", "shapes", "star ice cream"],
+    ["spatula", "Textured Lick Mat with Spatula", "lick-mats", "lick-mats/spatula", "spatula", "spreader"],
+    ["acorn", "Acorn Slow Feeder Toy", "treat-dispensers", "treat-dispensers/acorn", "acorn", "slow feeding chew"],
+    ["shrimp", "Silicone Shrimp Cat Toy", "treat-dispensers", "treat-dispensers/shrimp", "shrimp", "chew silicone cat"],
+    ["croissant", "Croissant Chew Treat Toy", "treat-dispensers", "treat-dispensers/croissant", "croissant", "chew silicone"],
+    ["wobble", "Wobble Treat Dispenser", "treat-dispensers", "treat-dispensers/wobble", "wobble", "kibble wobble ball interactive"],
+    ["coffee", "Coffee Cup Crinkle Toy", "training-toys", "training-toys/coffee", "coffee", "plush squeak"],
+    ["croc", "Treat-Hiding Crocodile Toy", "training-toys", "training-toys/croc", "croc", "foraging plush"],
+    ["rabbit", "Plush Rabbit Tug Toy", "training-toys", "training-toys/rabbit", "rabbit", "bunny plush"],
+    ["mop", "Mop Ball Tug Toy", "training-toys", "training-toys/mop", "mop", "ball rope tug"],
+  ];
+  const categories = Object.keys(products);
+  for (const [id, title, category, image, anchor, keywords] of models) {
+    const group = products[category];
+    products[id] = {
+      title, category, keywords, collection: title,
+      url: group.url + '#' + (category === 'talking-buttons' ? anchor : 'model-' + anchor),
+      image: 'assets/' + image + '.webp',
+      details: [group.collection],
+    };
+  }
+
   function normalize(value) {
     if (!Array.isArray(value)) return [];
     const seen = new Set();
@@ -91,7 +128,11 @@
   function sampleParams(rows) {
     const params = new URLSearchParams({ inquiry_type: 'Sample request' });
     const quantity = rows.reduce((sum, row) => sum + (row.quantity || 0), 0);
-    for (const row of rows) params.append('collection', row.id);
+    for (const { id } of rows) {
+      const product = products[id];
+      const collection = id === 'mats' ? 'training-mats' : id === 'recordable' ? 'recordable-buttons' : product.category;
+      params.append('collection', collection || id);
+    }
     if (quantity > 0 && quantity <= 99999999 && rows.every(row => row.quantity !== null)) {
       params.set('quantity', String(quantity));
     }
@@ -104,5 +145,5 @@
     return params;
   }
 
-  window.ZelpetoInquiry = { key, products, read, change, sampleParams };
+  window.ZelpetoInquiry = { key, products, categories, read, change, sampleParams };
 })();
