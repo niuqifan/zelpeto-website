@@ -96,8 +96,23 @@ export function mountPlayGallery(prefix, models) {
     photos.append(photo);
   });
   original.replaceWith(gallery);
-  gallery.querySelector('.play-back').addEventListener('click', () => choose(current - 1));
-  gallery.querySelector('.play-forward').addEventListener('click', () => choose(current + 1));
+  // Some touch browsers suppress the synthetic click just after a swipe.
+  // Accept a released tap once, while keeping native mouse and keyboard clicks.
+  function bindStep(button, step) {
+    let tapped = false;
+    button.addEventListener('pointerdown', () => { tapped = false; });
+    button.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      if (!button.contains(document.elementFromPoint(event.clientX, event.clientY))) return;
+      tapped = true;
+      choose(current + step);
+    });
+    button.addEventListener('click', event => {
+      if (!tapped || event.detail === 0) choose(current + step);
+    });
+  }
+  bindStep(gallery.querySelector('.play-back'), -1);
+  bindStep(gallery.querySelector('.play-forward'), 1);
   gallery.querySelector('.play-details').addEventListener('click', () => {
     setPlaying(false);
     // Only an explicit product request may change the active model for quotes/samples.

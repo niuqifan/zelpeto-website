@@ -1,4 +1,4 @@
-import {mountPlayGallery} from './play-gallery.js?v=1';
+import {mountPlayGallery} from './play-gallery.js?v=2';
 import {mountProductDetails} from './product-detail-dialog.js';
 
 const models = {
