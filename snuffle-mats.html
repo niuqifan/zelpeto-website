@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="enrichment-home.css">
   <link rel="stylesheet" href="whatsapp-paw.css">
-  <link rel="stylesheet" href="snuffle-mats.css?v=3">
+  <link rel="stylesheet" href="snuffle-mats.css?v=4">
 </head>
 <body class="snuffle-page">
   <svg class="snuffle-symbols" aria-hidden="true" width="0" height="0">
@@ -178,22 +178,66 @@
         <div class="snuffle-oem-grid">
           <article class="snuffle-oem-card">
             <h3><svg class="snuffle-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#snuffle-color"></use></svg> Custom Colors</h3>
-            <img src="assets/snuffle-mats/custom-colors.webp?v=1" width="120" height="32" alt="Example fabric colors" loading="lazy">
+            <svg class="oem-sample" viewBox="0 0 138 54" role="img" aria-label="Green, yellow, orange and brown fabric swatches">
+              <defs>
+                <pattern id="swatch-weave" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(32)">
+                  <path d="M0 1h3" stroke="#fff" stroke-opacity=".26" stroke-width=".85"/>
+                  <path d="M1 0v3" stroke="#71380d" stroke-opacity=".2" stroke-width=".85"/>
+                </pattern>
+                <circle id="swatch" cy="27" r="13.5"/>
+              </defs>
+              <g stroke-opacity=".3" stroke="#784722">
+                <use href="#swatch" x="24" fill="#56ae43"/>
+                <use href="#swatch" x="54" fill="#ffcf43"/>
+                <use href="#swatch" x="84" fill="#fa8122"/>
+                <use href="#swatch" x="114" fill="#875437"/>
+              </g>
+              <g fill="url(#swatch-weave)">
+                <use href="#swatch" x="24"/><use href="#swatch" x="54"/>
+                <use href="#swatch" x="84"/><use href="#swatch" x="114"/>
+              </g>
+            </svg>
             <button type="button" class="snuffle-select" data-snuffle-oem="Custom Colors" aria-label="Include Custom Colors in inquiry" aria-pressed="false"></button>
           </article>
           <article class="snuffle-oem-card">
             <h3><svg class="snuffle-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#snuffle-shape"></use></svg> Custom Shapes</h3>
-            <img src="assets/snuffle-mats/custom-shapes.webp?v=1" width="125" height="36" alt="Round, flower and bone shape concepts" loading="lazy">
+            <svg class="oem-sample" viewBox="0 0 138 54" role="img" aria-label="Round, flower and bone shape concepts">
+              <defs>
+                <linearGradient id="shape-amber" x2="0" y2="1">
+                  <stop stop-color="#ffb02b"/><stop offset="1" stop-color="#ed8508"/>
+                </linearGradient>
+              </defs>
+              <g fill="url(#shape-amber)" stroke="#df7e0d" stroke-width=".8">
+                <circle cx="24" cy="27" r="15"/>
+                <path d="M58 17a6 6 0 0 1 12 0 6 6 0 0 1 6 10 6 6 0 0 1-6 10 6 6 0 0 1-12 0 6 6 0 0 1-6-10 6 6 0 0 1 6-10Z"/>
+                <path d="M101 22h14c3-9 15-4 10 5 5 9-7 14-10 5h-14c-3 9-15 4-10-5-5-9 7-14 10-5Z"/>
+              </g>
+            </svg>
             <button type="button" class="snuffle-select" data-snuffle-oem="Custom Shapes" aria-label="Include Custom Shapes in inquiry" aria-pressed="false"></button>
           </article>
           <article class="snuffle-oem-card">
             <h3><svg class="snuffle-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#snuffle-label"></use></svg> Logo / Label</h3>
-            <img src="assets/snuffle-mats/custom-label.webp?v=1" width="77" height="38" alt="Illustrative private label" loading="lazy">
+            <svg class="oem-sample" viewBox="0 0 138 54" role="img" aria-label="Stitched label with your logo">
+              <rect x="32" y="9" width="74" height="36" rx="4" fill="#f2d9bb" stroke="#ceac85"/>
+              <rect x="35" y="12" width="68" height="30" rx="2" fill="none" stroke="#96613c" stroke-dasharray="2 1.6"/>
+              <text text-anchor="middle" fill="#603419" font-family="Arial,sans-serif" font-weight="800" font-size="11.5">
+                <tspan x="69" y="25">YOUR</tspan><tspan x="69" y="37">LOGO</tspan>
+              </text>
+            </svg>
             <button type="button" class="snuffle-select" data-snuffle-oem="Logo / Label" aria-label="Include Logo / Label in inquiry" aria-pressed="false"></button>
           </article>
           <article class="snuffle-oem-card">
             <h3><svg class="snuffle-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#snuffle-box"></use></svg> Custom Packaging</h3>
-            <img src="assets/snuffle-mats/custom-packaging.webp?v=1" width="88" height="49" alt="Example shipping box" loading="lazy">
+            <svg class="oem-sample" viewBox="0 0 138 54" role="img" aria-label="Kraft shipping box with a paw print">
+              <g stroke-width=".75" stroke-linejoin="round">
+                <path d="m33 14 23-9 49 4-23 10Z" fill="#f3cc94" stroke="#d3a164"/>
+                <path d="m33 14 49 5v31l-49-5Z" fill="#e1ae70" stroke="#c68c4c"/>
+                <path d="m82 19 23-10v30L82 50Z" fill="#b97d42" stroke="#a9703c"/>
+              </g>
+              <path d="m53 16 23-9 10 1-23 9v6l-10-1Z" fill="#bd8750" opacity=".7"/>
+              <path d="m58 16.5 23-9" stroke="#9e673a" stroke-width=".7"/>
+              <use href="#snuffle-paw" width="19" height="19" fill="#76441f" transform="translate(48 25) skewY(6)"/>
+            </svg>
             <button type="button" class="snuffle-select" data-snuffle-oem="Custom Packaging" aria-label="Include Custom Packaging in inquiry" aria-pressed="false"></button>
           </article>
         </div>

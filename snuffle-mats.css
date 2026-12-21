@@ -61,7 +61,7 @@
   background: linear-gradient(145deg,#fffbf5,#fcf0df); box-shadow: 0 2px 5px #7c451c20;
 }
 .snuffle-style-card > img { display: block; width: calc(100% - 14px); height: auto; aspect-ratio: 1.86; object-fit: contain; margin: 5px auto 0; mix-blend-mode: multiply; }
-.snuffle-style-card > img, .snuffle-spec-card > img, .snuffle-oem-card img { mask-image: linear-gradient(90deg,transparent,#000 3% 97%,transparent), linear-gradient(transparent,#000 4% 93%,transparent); mask-composite: intersect; }
+.snuffle-style-card > img, .snuffle-spec-card > img { mask-image: linear-gradient(90deg,transparent,#000 3% 97%,transparent), linear-gradient(transparent,#000 4% 93%,transparent); mask-composite: intersect; }
 .snuffle-style-copy { padding: 1px clamp(10px,1.9vw,27px) clamp(10px,1.27vw,18px); }
 .snuffle-style-copy h3 { font-size: clamp(.95rem,1.98vw,1.7rem); font-weight: 750; line-height: 1.13; }
 .snuffle-check-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: clamp(.7rem,1.4vw,1.17rem); }
@@ -101,7 +101,7 @@
 .snuffle-oem-card { display:grid; justify-items:center; align-content:center; gap:3px; min-height:clamp(75px,8.7vw,123px); padding:5px 4px; border-radius:clamp(9px,1.45vw,19px); }
 .snuffle-oem-card h3 { display:flex; align-items:center; gap:6px; font-size:clamp(.7rem,1.45vw,1.18rem); text-align:center; }
 .snuffle-oem-card .snuffle-icon { width:2em; height:2em; color:#b14f06; }
-.snuffle-oem-card img { display:block; max-width:min(85%,150px); height:clamp(25px,4.1vw,56px); object-fit:contain; mix-blend-mode:multiply; }
+.snuffle-oem-card .oem-sample { display:block; width:min(96%,138px); height:auto; filter:drop-shadow(0 1px 1px #7133081c); }
 .snuffle-usage { min-height:clamp(196px,22vw,320px); }
 .snuffle-usage-art { width:min(62.3%,1172px); }
 .snuffle-usage-inner { padding:8px 0 7px 5px; }
