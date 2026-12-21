@@ -60,3 +60,35 @@ const contactObserver = new IntersectionObserver(([entry]) => {
   quickContact.hidden = entry.isIntersecting;
 });
 contactObserver.observe(heroActions);
+
+function mountGardenExplorer() {
+  const explorer = document.querySelector('.garden-explorer');
+  const detail = explorer.querySelector('#garden-detail');
+  const pins = [...explorer.querySelectorAll('.garden-pin')];
+  const cards = [...document.querySelectorAll('[data-zone]')];
+  const choose = explorer.querySelector('.garden-choose');
+  const garden = document.querySelector('[data-snuffle-style="garden"]');
+  explorer.querySelector('.garden-map').prepend(document.querySelector('#model-garden img').cloneNode());
+  for (const card of cards) {
+    card.querySelector('h3 br').replaceWith(' ');
+    card.querySelector('p').textContent = card.dataset.zone;
+    detail.append(card);
+  }
+  function activate(index) {
+    pins.forEach((pin, i) => {
+      pin.setAttribute('aria-pressed', String(i === index));
+      cards[i].hidden = i !== index;
+    });
+  }
+  pins.forEach((pin, i) => pin.addEventListener('click', () => activate(i)));
+  choose.addEventListener('click', () => garden.click());
+  for (const control of styleControls) {
+    control.addEventListener('click', () => {
+      choose.setAttribute('aria-pressed', String(control === garden));
+      choose.textContent = control === garden ? '✓ Garden Mat selected' : 'Select Garden Mat';
+    });
+  }
+  activate(0);
+  explorer.hidden = false;
+}
+mountGardenExplorer();

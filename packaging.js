@@ -100,3 +100,105 @@
   window.addEventListener('pageshow', refresh);
   refresh();
 })();
+
+// Enhance the two side-by-side examples, keeping their original links to the builder.
+(() => {
+  const section = document.querySelector('.pack-compare');
+  const grid = section.querySelector('.pack-compare-grid');
+  const examples = [...grid.querySelectorAll('.pack-compare-row')].map(row => ({
+    name: row.dataset.example,
+    image: row.lastElementChild,
+    link: row.querySelector('[data-pack-product]'),
+  }));
+  const compare = document.createElement('div');
+  compare.className = 'pack-reveal';
+  compare.innerHTML = `
+    <div class="pack-picks" role="group" aria-label="Packaging example"></div>
+    <div class="pack-window">
+      <span class="pack-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </span>
+      <input type="range" min="0" max="100" value="20" aria-label="Reveal generic packaging">
+    </div>
+    <div class="pack-stops">
+      <button type="button" data-split="100">Before</button>
+      <button type="button" data-split="50">Compare</button>
+      <button type="button" data-split="0">After</button>
+    </div>
+    <div class="pack-use-example"></div>`;
+  const windowEl = compare.querySelector('.pack-window');
+  const slider = compare.querySelector('input');
+  const picks = compare.querySelector('.pack-picks');
+  const plain = grid.querySelector('.pack-compare-row img');
+  plain.className = 'pack-plain';
+  windowEl.prepend(plain);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+  let interacted = false;
+
+  function split(amount) {
+    slider.value = Math.round(amount);
+    windowEl.style.setProperty('--split', slider.value + '%');
+    slider.setAttribute('aria-valuetext', slider.value + '% generic, ' + (100 - slider.value) + '% branded');
+  }
+
+  function moveTo(target) {
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    const from = Number(slider.value);
+    if (reduced.matches) return split(target);
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / 650);
+      split(from + (target - from) * (1 - Math.cos(progress * Math.PI)) / 2);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function select(index) {
+    examples.forEach(({ image }, i) => {
+      image.hidden = index !== i;
+      picks.children[i].setAttribute('aria-pressed', String(index === i));
+    });
+    const { name, link } = examples[index];
+    slider.setAttribute('aria-label', name + ' packaging comparison');
+    compare.querySelector('.pack-use-example').replaceChildren(link);
+  }
+
+  examples.forEach(({ name, image, link }, i) => {
+    const pick = document.createElement('button');
+    pick.type = 'button';
+    pick.textContent = name;
+    pick.addEventListener('click', () => {
+      select(i);
+      if (!reduced.matches) split(64);
+      moveTo(11);
+    });
+    picks.append(pick);
+    windowEl.prepend(image);
+    link.className = 'btn lick-primary';
+    link.textContent = 'Customize this box →';
+  });
+  compare.addEventListener('pointerdown', () => { interacted = true; cancelAnimationFrame(frame); });
+  slider.addEventListener('input', () => {
+    interacted = true;
+    cancelAnimationFrame(frame);
+    split(slider.value);
+  });
+  compare.querySelectorAll('[data-split]').forEach(button => {
+    button.addEventListener('click', () => moveTo(Number(button.dataset.split)));
+  });
+  grid.replaceWith(compare);
+  section.querySelector('.pack-section-intro').textContent = 'Drag the slider to compare a plain box with a branded box and matching card.';
+  select(0);
+  split(11);
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (!interacted && !reduced.matches) {
+      split(76);
+      moveTo(11);
+    }
+  }, { threshold: .5 });
+  observer.observe(windowEl);
+})();

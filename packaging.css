@@ -188,3 +188,26 @@
 @media (prefers-reduced-motion: reduce) {
   .pack-showcase-grid img { transition: none; }
 }
+
+.pack-reveal { margin:0 1cqw; }
+.pack-picks,.pack-stops { display:flex; gap:8px; align-items:center; justify-content:center; }
+.pack-reveal button { font:inherit; font-size:clamp(.82rem,1.2cqw,1rem); font-weight:700; cursor:pointer; min-height:40px; border:0; color:#783510; }
+.pack-picks button { padding:6px 1.15em; border-radius:30px; background:#fbe6d1; }
+.pack-picks button[aria-pressed="true"] { color:white; background:#ad4308; }
+.pack-window { position:relative; isolation:isolate; margin:12px auto 0; aspect-ratio:718/362; overflow:hidden; background:#feefdf; border-radius:clamp(12px,1.7cqw,24px); border:1px solid #f5dfc7; }
+.pack-window img,.pack-window input { position:absolute; inset:0; display:block; width:100%; height:100%; margin:0; }
+.pack-window img[hidden] { display:none; }
+.pack-plain { clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+.pack-window input { opacity:0; cursor:ew-resize; touch-action:pan-y pinch-zoom; }
+.pack-divider { position:absolute; left:var(--split); top:0; bottom:0; width:3px; background:#fff; box-shadow:0 0 7px #5b250753; transform:translateX(-50%); }
+.pack-divider svg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:42px; height:42px; padding:5px; fill:none; stroke:white; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; border:3px solid white; border-radius:50%; background:#d95404; box-shadow:0 2px 7px #4c190439; }
+.pack-reveal button:focus-visible,.pack-window:has(:focus-visible) { outline:3px solid #ad4308; outline-offset:3px; }
+.pack-stops { justify-content:space-between; }
+.pack-stops button { padding:0 6px; background:none; }
+.pack-stops button:hover { text-decoration:underline; text-underline-offset:4px; }
+.pack-use-example { text-align:center; margin-top:4px; }
+.pack-main .pack-use-example .btn { min-height:42px; font-size:clamp(.87rem,1.3cqw,1.08rem); }
+@media (max-width:660px) {
+  .pack-workspace:has(.pack-reveal) .pack-builder { grid-row:auto; }
+  .pack-reveal { margin:0; }
+}

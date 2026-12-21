@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="enrichment-home.css">
   <link rel="stylesheet" href="whatsapp-paw.css">
-  <link rel="stylesheet" href="snuffle-mats.css?v=2">
+  <link rel="stylesheet" href="snuffle-mats.css?v=3">
 </head>
 <body class="snuffle-page">
   <svg class="snuffle-symbols" aria-hidden="true" width="0" height="0">
@@ -102,12 +102,22 @@
     <section class="snuffle-features snuffle-section" aria-labelledby="snuffle-features-title">
       <div class="snuffle-shell">
         <h2 class="snuffle-heading underline" id="snuffle-features-title">Designed for Enrichment Training<span class="snuffle-sparks" aria-hidden="true"><i></i></span></h2>
+        <div class="garden-explorer" hidden>
+          <div class="garden-map" role="group" aria-label="Explore the Interactive Garden Mat">
+            <button type="button" class="garden-pin" aria-label="Show hidden treat pockets" aria-controls="garden-detail" aria-pressed="true">1</button>
+            <button type="button" class="garden-pin" aria-label="Show layered fleece" aria-controls="garden-detail" aria-pressed="false">2</button>
+          </div>
+          <div class="garden-info">
+            <div id="garden-detail" aria-live="polite" aria-atomic="true"></div>
+            <button type="button" class="btn garden-choose" aria-pressed="false">Select Garden Mat</button>
+          </div>
+        </div>
         <div class="snuffle-feature-grid">
-          <article class="snuffle-feature-card">
+          <article class="snuffle-feature-card" data-zone="Tuck a small treat into a yellow pocket for your dog to sniff out.">
             <img src="assets/snuffle-mats/feature-pockets.webp?v=hd-20261207" width="550" height="350" alt="Yellow fabric treat pocket on the garden mat" loading="lazy">
             <div class="snuffle-feature-copy"><h3><svg class="snuffle-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#snuffle-paw"></use></svg> <span>Hidden<br>Treat Pockets</span></h3><p>Multiple hiding spots encourage foraging.</p></div>
           </article>
-          <article class="snuffle-feature-card">
+          <article class="snuffle-feature-card" data-zone="Hide treats between the soft orange and green folds for your dog to find.">
             <img src="assets/snuffle-mats/feature-layers.webp?v=hd-20261207" width="550" height="350" alt="Close view of orange and green fleece folds" loading="lazy">
             <div class="snuffle-feature-copy"><h3><svg class="snuffle-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#snuffle-stack"></use></svg> <span>Layered<br>Fleece Textures</span></h3><p>Rich textures for more sniffing fun.</p></div>
           </article>
@@ -241,7 +251,7 @@
   <aside class="floating-contact" aria-label="Quick contact" hidden>
     <a class="catalog-fab" href="index.html?product=Snuffle%20Mats&amp;inquiry_type=Catalog%20%26%20pricing%20request#quote" data-snuffle-inquiry="Catalog &amp; pricing request">Get Catalog &amp; Pricing</a>
   </aside>
-  <script src="snuffle-mats.js?v=2" defer></script>
+  <script src="snuffle-mats.js?v=3" defer></script>
   <script src="whatsapp-paw.js" defer></script>
 </body>
 </html>

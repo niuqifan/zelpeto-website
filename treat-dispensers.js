@@ -1,3 +1,4 @@
+import {mountPlayGallery} from './play-gallery.js?v=1';
 import {mountProductDetails} from './product-detail-dialog.js';
 
 const models = {
@@ -42,3 +43,5 @@ mountProductDetails({
   choiceLabel: 'Preferred color or view',
   models,
 });
+
+mountPlayGallery('treat', models);

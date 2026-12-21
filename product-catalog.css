@@ -127,3 +127,47 @@
 @media (prefers-reduced-motion: reduce) {
   .catalog-save .lick-icon { transition: none; }
 }
+
+.catalog-tile-art { overflow:hidden; }
+.catalog-tile-art .catalog-in-use {
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity .35s, transform .52s ease-out;
+}
+.catalog-tile-art.show-scene .catalog-in-use { opacity:1; transform:none; }
+.catalog-main .catalog-tile-art h2 { transition:opacity .2s; }
+.catalog-tile-art.show-scene h2 { opacity:0; }
+.catalog-preview {
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-end;
+  width:100%;
+  height:100%;
+  padding:10px;
+  cursor:pointer;
+  border:none;
+  background:none;
+  font:inherit;
+}
+.catalog-preview > span {
+  display:flex;
+  align-items:center;
+  gap:.36em;
+  padding:.47em .8em;
+  background:#fffaf1f0;
+  color:#692b0b;
+  border-radius:20px;
+  border:1px solid #fff7ee;
+  font-size:clamp(.74rem,1.05vw,.9rem);
+  font-weight:700;
+  box-shadow:0 1px 6px #5b23041a;
+}
+.catalog-preview .lick-icon { width:1.1em; height:1.1em; color:#d74f00; }
+.catalog-preview:focus-visible { outline:3px solid #b13d00; outline-offset:-4px; }
+@media (prefers-reduced-motion:reduce) {
+  .catalog-tile-art .catalog-in-use, .catalog-main .catalog-tile-art h2 { transition:none; transform:none; }
+}

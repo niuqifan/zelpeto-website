@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="whatsapp-paw.css">
   <link rel="stylesheet" href="lick-mats.css?v=1">
   <link rel="stylesheet" href="treat-dispensers.css?v=1">
-  <script type="module" src="treat-dispensers.js?v=1"></script>
+  <link rel="stylesheet" href="play-gallery.css?v=1">
+  <script type="module" src="treat-dispensers.js?v=2"></script>
   <script src="whatsapp-paw.js" defer></script>
 </head>
 <body class="lick-page treat-page">
@@ -159,11 +160,11 @@
 
     <section class="lick-use lick-frame" aria-labelledby="treat-use-title">
       <h2 class="lick-heading" id="treat-use-title"><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg>How Pets Use It<svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg></h2>
-      <div class="lick-use-grid treat-use-gallery">
-        <img src="assets/treat-dispensers/use-pinecone.webp" width="580" height="284" alt="Golden retriever with the yellow and coral pinecone toy" loading="lazy">
-        <img src="assets/treat-dispensers/use-shrimp.webp" width="580" height="284" alt="Orange tabby holding the multicolored shrimp toy" loading="lazy">
-        <img src="assets/treat-dispensers/use-croissant.webp" width="580" height="284" alt="Brown and white dog inspecting the yellow croissant toy" loading="lazy">
-        <img src="assets/treat-dispensers/use-wobble.webp" width="580" height="284" alt="Gray tabby tapping the pink wobble treat dispenser" loading="lazy">
+      <div class="lick-use-grid treat-use-gallery" data-play-gallery>
+        <img data-toy="pinecone" data-play="Tuck a few treats into the pinecone for a supervised game of sniffing and rolling." src="assets/treat-dispensers/use-pinecone.webp" width="580" height="284" alt="Golden retriever with the yellow and coral pinecone toy" loading="lazy">
+        <img data-toy="shrimp" data-play="The curved shrimp fits between a cat’s paws for close-up play." src="assets/treat-dispensers/use-shrimp.webp" width="580" height="284" alt="Orange tabby holding the multicolored shrimp toy" loading="lazy">
+        <img data-toy="croissant" data-play="Hide treats in the openings and let your dog sniff them out." src="assets/treat-dispensers/use-croissant.webp" width="580" height="284" alt="Brown and white dog inspecting the yellow croissant toy" loading="lazy">
+        <img data-toy="wobble" data-play="A tap of the paw rocks the dispenser. The clear chamber keeps the treats in view." src="assets/treat-dispensers/use-wobble.webp" width="580" height="284" alt="Gray tabby tapping the pink wobble treat dispenser" loading="lazy">
       </div>
     </section>
 

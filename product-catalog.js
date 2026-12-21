@@ -26,6 +26,46 @@
   }));
   let selected = new Set(inquiry.read().map(item => item.id));
 
+  // Preview a collection without navigating away or changing the inquiry list.
+  for (const { card, title } of cards.values()) {
+    const art = card.querySelector('[data-scene]');
+    const still = art.querySelector('img');
+    const scene = new Image();
+    scene.alt = art.dataset.sceneAlt;
+    scene.className = 'catalog-in-use';
+    scene.loading = 'lazy';
+    const preview = document.createElement('button');
+    preview.type = 'button';
+    preview.className = 'catalog-preview';
+    preview.setAttribute('aria-label', 'Show ' + title + ' in use');
+    preview.innerHTML = '<span><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>In use</span></span>';
+    const label = preview.querySelector('span span');
+    function showScene(active) {
+      art.classList.toggle('show-scene', active);
+      preview.setAttribute('aria-pressed', String(active));
+      still.setAttribute('aria-hidden', String(active));
+      scene.setAttribute('aria-hidden', String(!active));
+      label.textContent = active ? 'Products' : 'In use';
+    }
+    showScene(false);
+    art.append(scene);
+    scene.addEventListener('load', () => {
+      art.append(preview);
+      if (matchMedia('(hover:hover)').matches && art.matches(':hover')) showScene(true);
+    }, {once: true});
+    scene.src = art.dataset.scene;
+    art.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && preview.isConnected) showScene(true);
+    });
+    art.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') showScene(false);
+    });
+    preview.addEventListener('click', () => showScene(!art.classList.contains('show-scene')));
+    preview.addEventListener('keydown', event => {
+      if (event.key === 'Escape') showScene(false);
+    });
+  }
+
   function filter() {
     const terms = query.value.toLowerCase().match(/[a-z0-9]+/g) || [];
     let shown = 0;
