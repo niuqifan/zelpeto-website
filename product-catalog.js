@@ -67,11 +67,10 @@
   }
 
   function filter() {
-    const terms = query.value.toLowerCase().match(/[a-z0-9]+/g) || [];
     let shown = 0;
     for (const [id, item] of cards) {
       const visible = (!category.value || id === category.value) &&
-        terms.every(term => item.search.includes(term));
+        window.matchesBuyerSearch(query.value, item.search);
       item.card.hidden = !visible;
       if (visible) shown++;
     }

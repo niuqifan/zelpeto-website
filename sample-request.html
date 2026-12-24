@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf7ef">
-  <meta name="description" content="Request ZELPETO pet product samples. Choose product collections, standard or custom samples, and your shipping preferences.">
-  <title>Request a Sample | ZELPETO</title>
+  <meta name="description" content="Choose standard or custom pet toy samples before a bulk order. Select products and share your destination and branding requirements for a sample quote.">
+  <title>Request Pet Toy Samples for Wholesale Orders | ZELPETO</title>
   <link rel="stylesheet" href="framework.css">
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="enrichment-home.css">
   <link rel="stylesheet" href="whatsapp-paw.css">
   <link rel="stylesheet" href="lick-mats.css?v=1">
   <link rel="stylesheet" href="oem-detail.css?v=1">
-  <link rel="stylesheet" href="sample-request.css?v=1">
+  <link rel="stylesheet" href="sample-request.css?v=choices">
   <script src="sample-request.js?v=2" defer></script>
   <script src="whatsapp-paw.js" defer></script>
+  <link rel="stylesheet" href="site-navigation.css">
+  <script src="site-navigation.js" defer></script>
 </head>
 <body class="lick-page oem-detail-page sample-page">
   <svg class="enrichment-symbols" aria-hidden="true" width="0" height="0">
@@ -65,8 +67,8 @@
     <section class="lick-hero sample-hero" aria-labelledby="sample-title">
       <div class="lick-hero-art"><img src="assets/sample-request/hero.webp" srcset="assets/sample-request/hero-900.webp 900w, assets/sample-request/hero.webp 1800w" sizes="(max-width:700px) 100vw,min(64vw,973px)" width="1800" height="670" alt="Cat and corgi relaxing on a rug with colorful talking buttons and a blue fish-shaped mat" fetchpriority="high"></div>
       <div class="lick-hero-inner">
-        <p class="sample-kicker">Request a Sample</p>
-        <h1 id="sample-title">Experience Our<br>Products Before<br>You Order. <svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg></h1>
+        <p class="sample-kicker">Wholesale &amp; Private Label</p>
+        <h1 id="sample-title">Request<br>Pet Toy<br>Samples <svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg></h1>
         <p>Request samples to check the quality, materials and functionality before placing a bulk order.</p>
       </div>
       <svg class="sample-wave" viewBox="0 0 1199 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C19 4 65 6 173 8c319 6 661 5 1026-5v29H0Z"/></svg>
@@ -90,6 +92,8 @@
           <label class="sample-card"><input type="checkbox" data-sample-choice="lick-mats" aria-label="Select Lick Mats"><img src="assets/sample-request/lick-mats.webp" width="600" height="389" alt="" loading="lazy"><strong>Lick Mats</strong></label>
           <label class="sample-card"><input type="checkbox" data-sample-choice="puzzle-toys" aria-label="Select Puzzle Toys"><img src="assets/sample-request/puzzle-toys.webp" width="600" height="389" alt="" loading="lazy"><strong>Puzzle Toys</strong></label>
           <label class="sample-card"><input type="checkbox" data-sample-choice="treat-dispensers" aria-label="Select Treat Dispensers"><img src="assets/sample-request/treat-dispensers.webp" width="600" height="389" alt="" loading="lazy"><strong>Treat Dispensers</strong></label>
+          <label class="sample-card"><input type="checkbox" data-sample-choice="training-toys" aria-label="Select Training Toys"><img src="assets/home-reference/collection-training-toys.webp" width="508" height="508" alt="" loading="lazy"><strong>Training Toys</strong></label>
+          <label class="sample-card"><input type="checkbox" data-sample-choice="custom-packaging" aria-label="Select Custom Packaging"><img src="assets/packaging/product-boxes.webp" alt="" loading="lazy"><strong>Custom Packaging</strong></label>
         </div>
       </section>
 
@@ -154,7 +158,7 @@
           <label for="sample-files"><svg class="lick-icon" aria-hidden="true"><use href="#contact-upload"></use></svg><span><strong>Select Reference Files (Optional)</strong><small id="sample-file-support">JPG, PNG, PDF, AI, ZIP (Max 10 MB)</small></span></label>
           <div class="sample-file-feedback" id="sample-file-feedback" hidden><p id="sample-file-list" role="status"></p><button type="button" id="sample-clear-files">Clear files</button></div>
         </div>
-        <button type="submit" class="btn lick-primary"><svg class="lick-icon" aria-hidden="true"><use href="#oem-send"></use></svg>Submit Sample Request <span aria-hidden="true">→</span></button>
+        <button type="submit" class="btn lick-primary"><svg class="lick-icon" aria-hidden="true"><use href="#oem-send"></use></svg>Open Sample Request Draft <span aria-hidden="true">→</span></button>
         <p id="sample-form-note">Opens an email draft for review. Add any reference files in your email app.</p>
         <p id="sample-submit-status" role="status" hidden></p>
         <noscript><p><a href="inquiry.html">Contact us to request samples.</a></p></noscript>

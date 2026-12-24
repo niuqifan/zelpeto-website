@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf6ee">
-  <meta name="description" content="Browse ZELPETO wholesale pet enrichment toys. Explore six collections and build an inquiry for products, pricing and OEM customization.">
-  <title>Wholesale Pet Enrichment Toy Catalog | ZELPETO</title>
+  <meta name="description" content="Browse six collections of wholesale pet toys, from talking buttons to rope tugs. Combine products in one inquiry for pricing, minimum orders and samples.">
+  <title>Wholesale Pet Toy Catalog for Dogs &amp; Cats | ZELPETO</title>
   <link rel="stylesheet" href="framework.css">
   <link rel="stylesheet" href="button-home.css">
   <link rel="stylesheet" href="enrichment-home.css">
@@ -14,8 +14,11 @@
   <link rel="stylesheet" href="oem-detail.css?v=1">
   <link rel="stylesheet" href="product-catalog.css?v=2">
   <script src="inquiry-store.js?v=3" defer></script>
-  <script src="product-catalog.js?v=5" defer></script>
+  <script src="buyer-search.js" defer></script>
+  <script src="product-catalog.js?v=buyer-search" defer></script>
   <script src="whatsapp-paw.js" defer></script>
+  <link rel="stylesheet" href="site-navigation.css">
+  <script src="site-navigation.js" defer></script>
 </head>
 <body class="lick-page oem-detail-page product-catalog-page">
   <svg class="enrichment-symbols" aria-hidden="true" width="0" height="0">
@@ -81,8 +84,8 @@
       </div>
       <div class="lick-hero-inner">
         <div class="catalog-hero-tag"><span>Product Catalog</span><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg></div>
-        <h1 id="catalog-title">Wholesale Pet<br>Enrichment Toys</h1>
-        <p>Explore our full range of interactive, training and enrichment toys for dogs and cats.</p>
+        <h1 id="catalog-title">Wholesale Pet<br>Toy Catalog</h1>
+        <p>Choose products across six collections for dogs and cats, then request one wholesale quote.</p>
         <ul class="catalog-hero-points" aria-label="Wholesale services">
           <li><svg class="lick-icon" aria-hidden="true"><use href="#oem-stores"></use></svg><span>Wholesale<br>Supply</span></li>
           <li><svg class="lick-icon" aria-hidden="true"><use href="#pack-stack"></use></svg><span>OEM / ODM<br>Customization</span></li>
@@ -119,13 +122,13 @@
     </div>
 
     <section class="catalog-frame catalog-grid" id="catalog-grid" aria-label="Product collections">
-      <article class="catalog-tile" id="talking-buttons" data-keywords="recordable speech sound talking voice cue button kits mat training" data-quote-product="Buttons and mats together" aria-labelledby="talking-buttons-title">
+      <article class="catalog-tile" id="talking-buttons" data-keywords="recordable communication recording speech sound talking voice cue button kits mat training mats starter pack" data-quote-product="Buttons and mats together" aria-labelledby="talking-buttons-title">
         <div class="catalog-tile-art" data-scene="assets/learning-center/featured.webp" data-scene-alt="A dog pressing a yellow talking button">
           <img src="assets/catalog/talking-buttons.webp" width="641" height="374" alt="Four black-base paw-print buttons in front of a blue textured mat" loading="lazy">
           <h2 id="talking-buttons-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-volume"></use></svg>Talking Buttons &amp; Training Mats</h2>
         </div>
         <div class="catalog-tile-body">
-          <p>Pet communication and training solutions.</p>
+          <p>Recordable pet buttons and matching mats.</p>
           <ul aria-label="Uses and features">
             <li><svg class="lick-icon" aria-hidden="true"><use href="#oem-talk"></use></svg><span>Communication</span></li>
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-book"></use></svg><span>Training</span></li>
@@ -137,13 +140,13 @@
           </div>
         </div>
       </article>
-      <article class="catalog-tile" id="snuffle-mats" data-keywords="sniffing foraging enrichment mat fabric sunflower slow feeding" data-quote-product="Snuffle Mats" aria-labelledby="snuffle-mats-title">
+      <article class="catalog-tile" id="snuffle-mats" data-keywords="sniffing foraging enrichment mat fabric sunflower slow feeding nose work scent" data-quote-product="Snuffle Mats" aria-labelledby="snuffle-mats-title">
         <div class="catalog-tile-art" data-scene="assets/home-reference/enrichment-snuffle-demo.webp" data-scene-alt="A retriever sniffing through a sunflower mat">
           <img src="assets/catalog/snuffle-mats.webp" width="641" height="374" alt="Yellow and green sunflower-shaped fleece snuffle mat" loading="lazy">
           <h2 id="snuffle-mats-title"><svg class="lick-icon" aria-hidden="true"><use href="#oem-gear"></use></svg>Snuffle Mats</h2>
         </div>
         <div class="catalog-tile-body">
-          <p>Encourage natural foraging and sniffing.</p>
+          <p>Garden, carrot and sunflower foraging mats.</p>
           <ul aria-label="Uses and features">
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-leaf"></use></svg><span>Foraging</span></li>
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-brain"></use></svg><span>Enrichment</span></li>
@@ -155,13 +158,13 @@
           </div>
         </div>
       </article>
-      <article class="catalog-tile" id="puzzle-toys" data-keywords="brain puzzle feeder mental game sliding rotate maze enrichment" data-quote-product="Puzzle Toys" aria-labelledby="puzzle-toys-title">
+      <article class="catalog-tile" id="puzzle-toys" data-keywords="brain puzzle feeder mental game sliding rotate maze enrichment interactive rotating" data-quote-product="Puzzle Toys" aria-labelledby="puzzle-toys-title">
         <div class="catalog-tile-art" data-scene="assets/home-reference/enrichment-puzzle-demo.webp" data-scene-alt="A dog exploring a blue and yellow puzzle feeder">
           <img src="assets/catalog/puzzle-toys.webp" width="641" height="374" alt="Blue round puzzle feeder with yellow sliding covers and treats" loading="lazy">
           <h2 id="puzzle-toys-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-puzzle"></use></svg>Puzzle Toys</h2>
         </div>
         <div class="catalog-tile-body">
-          <p>Challenge pets with interactive puzzles.</p>
+          <p>Sliding, rotating and maze puzzle feeders.</p>
           <ul aria-label="Uses and features">
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-brain"></use></svg><span>Brain Training</span></li>
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-target"></use></svg><span>Problem Solving</span></li>
@@ -173,13 +176,13 @@
           </div>
         </div>
       </article>
-      <article class="catalog-tile" id="lick-mats" data-keywords="licking mat silicone suction feeder texture surfaces food spread" data-quote-product="Lick Mats" aria-labelledby="lick-mats-title">
+      <article class="catalog-tile" id="lick-mats" data-keywords="licking mat silicone suction feeder texture surfaces food spread slow feeding" data-quote-product="Lick Mats" aria-labelledby="lick-mats-title">
         <div class="catalog-tile-art" data-scene="assets/learning-center/lick-mat-benefits.webp" data-scene-alt="A cat using a pink lick mat">
           <img src="assets/catalog/lick-mats.webp" width="641" height="374" alt="Pink paw-shaped lick mat beside a blue heart-shaped lick mat" loading="lazy">
           <h2 id="lick-mats-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-heart"></use></svg>Lick Mats</h2>
         </div>
         <div class="catalog-tile-body">
-          <p>Textured surfaces for licking and slow feeding.</p>
+          <p>Silicone lick mats and slow feeder designs.</p>
           <ul aria-label="Uses and features">
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-leaf"></use></svg><span>Calming Play</span></li>
             <li><svg class="lick-icon" aria-hidden="true"><use href="#pack-stack"></use></svg><span>Textured Surfaces</span></li>
@@ -191,13 +194,13 @@
           </div>
         </div>
       </article>
-      <article class="catalog-tile" id="treat-dispensers" data-keywords="kibble food treat ball roll wobble snack dispenser feeder acorn slow" data-quote-product="Treat Dispensers" aria-labelledby="treat-dispensers-title">
+      <article class="catalog-tile" id="treat-dispensers" data-keywords="kibble food treat dispensing ball roll wobble snack dispenser feeder acorn slow rolling" data-quote-product="Treat Dispensers" aria-labelledby="treat-dispensers-title">
         <div class="catalog-tile-art" data-scene="assets/treat-dispensers/use-wobble.webp" data-scene-alt="A cat nudging a wobble treat dispenser">
           <img src="assets/catalog/treat-dispensers.webp" width="641" height="374" alt="Orange treat ball and blue treat dispenser with kibble" loading="lazy">
           <h2 id="treat-dispensers-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-bone"></use></svg>Treat Dispensers</h2>
         </div>
         <div class="catalog-tile-body">
-          <p>Dispense treats and keep playtime engaging.</p>
+          <p>Refillable treat toys and wobble dispensers.</p>
           <ul aria-label="Uses and features">
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-hour"></use></svg><span>Slow Feeding</span></li>
             <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>More Movement</span></li>
@@ -209,13 +212,13 @@
           </div>
         </div>
       </article>
-      <article class="catalog-tile" id="training-toys" data-keywords="tug rope rabbit crocodile dog plush play exercise reward training chew" data-quote-product="Training Toys" aria-labelledby="training-toys-title">
+      <article class="catalog-tile" id="training-toys" data-keywords="tug rope rabbit crocodile dog plush play exercise reward training chew knot pull" data-quote-product="Training Toys" aria-labelledby="training-toys-title">
         <div class="catalog-tile-art" data-scene="assets/training-toys/active-rabbit.webp" data-scene-alt="A corgi playing tug with a plush rabbit">
           <img src="assets/catalog/training-toys.webp" width="641" height="374" alt="Green plush crocodile, gray plush rabbit and orange-and-cream tug rope" loading="lazy">
           <h2 id="training-toys-title"><svg class="lick-icon" aria-hidden="true"><use href="#catalog-tug"></use></svg>Training Toys</h2>
         </div>
         <div class="catalog-tile-body">
-          <p>Toys for training, exercise and bonding.</p>
+          <p>Rope tugs, plush toys and pull rings.</p>
           <ul aria-label="Uses and features">
             <li><svg class="lick-icon" aria-hidden="true"><use href="#catalog-tug"></use></svg><span>Interaction</span></li>
             <li><svg class="lick-icon" aria-hidden="true"><use href="#lick-paw"></use></svg><span>Exercise</span></li>

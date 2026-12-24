@@ -11,6 +11,14 @@ const kitMat = quoteForm.elements.kit_mat;
 const copyInquiry = document.querySelector('#copy-inquiry');
 const copyStatus = document.querySelector('#copy-inquiry-status');
 const selection = new URLSearchParams(location.search);
+const quoteTitle = document.querySelector('#quote-title');
+const requestTitles = {
+  'Wholesale quote': 'Request a Quote',
+  'Catalog & pricing request': 'Request Catalog & Pricing',
+  'OEM / private-label project': 'Discuss a Custom Order',
+  'Sample request': 'Request a Sample',
+  'Specifications and test documents': 'Request Product Documents',
+};
 
 function applySelection(select, value) {
   if (Array.from(select.options).some((option) => option.value === value)) {
@@ -59,6 +67,7 @@ function readKitOptions(fields) {
 }
 
 function refreshQuoteOptions() {
+  quoteTitle.textContent = requestTitles[inquiryType.value];
   const isKitProduct = product.selectedOptions[0].hasAttribute('data-kit-style');
   const isMatKit = product.value === 'Buttons and mats together';
   kitBuilder.hidden = !isKitProduct;
@@ -101,7 +110,7 @@ function makeInquiryDraft() {
   return [
     'Hello ZELPETO,',
     `Inquiry: ${fields.get('inquiry_type')}`,
-    `Company: ${company}`,
+    company && `Company: ${company}`,
     `Email: ${email}`,
     `Product: ${fields.get('product')}`,
     preferredColor && `Preferred color: ${preferredColor}`,
@@ -129,7 +138,7 @@ quoteForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const message = makeInquiryDraft();
 
-  if (event.submitter?.value === 'email') {
+  if (event.submitter?.value !== 'whatsapp') {
     location.href = `mailto:niuqifan764@gmail.com?subject=${encodeURIComponent(`ZELPETO | ${inquiryType.value}`)}&body=${encodeURIComponent(message)}`;
     return;
   }

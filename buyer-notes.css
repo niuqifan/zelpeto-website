@@ -1,0 +1,4 @@
+main .buyer-note { box-sizing: border-box; width: min(92%, 1080px); margin: clamp(24px, 4vw, 56px) auto; padding: clamp(20px, 3vw, 36px); border-radius: 20px; background: #f1f6ef; color: #203f35; text-align: left; }
+main .buyer-note h2 { margin: 0 0 12px; font-size: clamp(1.3rem, 2.3vw, 1.85rem); line-height: 1.25; color: inherit; }
+main .buyer-note p { margin: 0; max-width: 82ch; font-size: 1rem; line-height: 1.65; color: inherit; }
+main .buyer-note a, .partner-intro p a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }

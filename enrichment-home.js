@@ -18,10 +18,9 @@
   revealProductSection();
 
   search.addEventListener('input', () => {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
     let matchCount = 0;
     for (const result of searchResults) {
-      result.hidden = !terms.every(term => result.dataset.search.includes(term));
+      result.hidden = !window.matchesBuyerSearch(search.value, result.dataset.search);
       if (!result.hidden) matchCount++;
     }
     searchEmpty.hidden = matchCount > 0;

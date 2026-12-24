@@ -84,6 +84,10 @@
     const selected = chosen();
     const match = item => {
       const text = [item.title, item.group, item.keywords, item.copy].filter(Boolean).join(' ').toLowerCase();
+      if (item.id) {
+        const type = { 'puzzle-toys': 'interactive puzzle feeder', 'snuffle-mats': 'foraging nose work scent', 'talking-buttons': 'communication button kit starter pack', 'lick-mats': 'lick mat', 'treat-dispensers': 'treat' }[item.category] || '';
+        return window.matchesBuyerSearch(input.value, text + ' ' + type);
+      }
       return terms.every(term => text.includes(term) || (term.length > 3 && term.endsWith('s') && text.includes(term.slice(0,-1))));
     };
     const products = models.filter(item => (!selected.length || selected.includes(item.category)) && match(item));

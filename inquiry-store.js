@@ -47,7 +47,7 @@
 
   // A search hit can be requested independently of its parent collection.
   const models = [
-    ["recordable", "Recordable Talking Buttons", "talking-buttons", "site-services/recordable", "style-title", "voice speech communication sound train training dog cat white base"],
+    ["recordable", "Recordable Talking Buttons", "talking-buttons", "site-services/recordable", "style-title", "voice speech communication sound train training dog cat white base matching mats"],
     ["mats", "Matching Training Mats", "talking-buttons", "site-services/mats", "matching-mats", "interlocking hexagon tiles small buttons communication"],
     ["garden", "Garden Snuffle Mat", "snuffle-mats", "site-services/garden", "garden", "scent sniff nose work slow feeding foraging training enrichment"],
     ["sliding", "Interactive Puzzle Toy", "puzzle-toys", "site-services/sliding", "sliding", "training sliding puzzle toy hide food enrichment"],

@@ -34,11 +34,12 @@
 .sample-main .sample-panel h2 .lick-icon, .sample-section-heading .lick-icon { width: 1.3em; height: 1.3em; }
 .sample-choices { grid-area: choices; }
 .sample-main .sample-choices > p { margin: -.13em 0 .8em 3.3cqw; font-size: clamp(.75rem,1.21cqw,1.1rem); }
-.sample-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(6px,.85cqw,13px); }
+.sample-card-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(6px,.85cqw,13px); }
 .sample-card { position: relative; display: grid; min-width: 0; grid-template-rows: auto 1fr; padding: 3px 3px 5px; border: 1px solid #fffaf3; border-radius: clamp(10px,1.23cqw,18px); background: #fdf0e1; box-shadow: 0 2px 3px #7547201a; cursor: pointer; transition: border-color .18s, transform .18s, box-shadow .18s; }
 .sample-card:hover { transform: translateY(-2px); border-color: #e5ad7c; box-shadow: 0 4px 8px #75472024; }
 .sample-card:has(input:checked) { border-color: #dd690f; background: #ffe3c4; }
 .sample-card img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 389; object-fit: cover; border-radius: clamp(7px,.85cqw,13px); }
+.sample-card:nth-last-child(-n+2) img { object-fit: contain; }
 .sample-card strong { align-self: center; display: block; padding: .25em .08em .04em; color: var(--lick-ink); text-align: center; font-size: clamp(.77rem,1.39cqw,1.3rem); line-height: 1.14; letter-spacing: -.032em; }
 .sample-main input:is([type="checkbox"],[type="radio"]) { accent-color: #e66a0a; cursor: pointer; }
 .sample-card input { position: absolute; z-index: 1; top: 7px; left: 7px; width: clamp(18px,1.8cqw,26px); height: clamp(18px,1.8cqw,26px); margin: 0; }
