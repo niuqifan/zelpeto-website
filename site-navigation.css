@@ -155,3 +155,21 @@
   .enrichment-header .header-content .header-tools { gap: 0; }
   #main-navigation .nav-dropdown[open] .nav-popover { grid-template-columns: 1fr; }
 }
+
+/* Let long product links wrap within the available menu column. */
+.enrichment-header .nav-dropdown .nav-popover a {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.enrichment-header .nav-dropdown .nav-popover a::after { flex-shrink: 0; }
+@media (min-width: 1025px) {
+  .enrichment-header .header-content nav :is(a, summary) {
+    font: 600 clamp(.83rem, 1.1vw, 1rem)/1.3 var(--site-font);
+  }
+  .enrichment-header .nav-dropdown[open] > .nav-popover {
+    width: 18rem;
+    max-width: 45vw;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
