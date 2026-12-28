@@ -88,7 +88,7 @@
       params.set('detail_configuration', 'Requested collections:\n' +
         items.map(item => '• ' + item.title).join('\n'));
     }
-    return 'index.html?' + params + '#quote';
+    return '/?' + params + '#quote';
   }
 
   function selectedItem(id) {

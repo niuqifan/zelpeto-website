@@ -20,7 +20,7 @@ function updateInquiryLinks() {
 
   for (const link of inquiryLinks) {
     const sample = link.dataset.snuffleInquiry === 'Sample request';
-    const url = new URL(sample ? 'sample-request.html' : 'index.html', location.href);
+    const url = new URL(sample ? 'sample-request.html' : '/', location.href);
     url.searchParams.set('product', 'Snuffle Mats');
     url.searchParams.set('inquiry_type', link.dataset.snuffleInquiry);
     if (details.length) url.searchParams.set('detail_configuration', details.join('\n'));

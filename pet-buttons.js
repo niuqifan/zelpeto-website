@@ -106,7 +106,7 @@ function describeColors(state) {
 
 function inquiryUrl(link, state) {
   const sample = link.dataset.detailInquiry === 'Sample request';
-  const url = new URL(sample ? 'sample-request.html' : 'index.html', location.href);
+  const url = new URL(sample ? 'sample-request.html' : '/', location.href);
   const hasMats = state.compatible && state.mats > 0;
   url.searchParams.set('product', hasMats ? 'Buttons and mats together' : models[state.model].inquiry);
   url.searchParams.set('inquiry_type', link.dataset.detailInquiry);
