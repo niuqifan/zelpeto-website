@@ -1,0 +1,178 @@
+@font-face {
+  font-family: PetDisplay;
+  src: url("Fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+.enrichment-home .pet-story {
+  --coffee:#3b2015;
+  --copper:#ae430b;
+  --oat:#fff3e4;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 100%;
+  align-items:center;
+  padding:0;
+  color:var(--coffee);
+  background:var(--oat);
+  overflow:hidden;
+  font:500 16px/1.38 PetDisplay, var(--site-font);
+}
+.pet-story [hidden] {display:none!important}
+.pet-story :where(.moment, .story-copy) {grid-area:1/1}
+.pet-story button {cursor:pointer;touch-action:manipulation; -webkit-tap-highlight-color:transparent; padding:0; border:0; font:inherit;color:inherit;background:none}
+.pet-story button:focus-visible {outline:3px solid #164269;outline-offset:4px}
+.pet-story .story-copy {
+  z-index:2;
+  justify-self:start;
+  width:40%;
+  margin-inline-start:5.5%;
+  padding:3vw 0;
+  pointer-events:none;
+}
+.pet-story .story-copy :is(button,a) {pointer-events:auto}
+.story-eyebrow {display:flex;align-items:center;color:#9e420e;font-size:clamp(16px,1.35vw,28px);gap:.54em;font-weight:550}
+.story-eyebrow svg {width:1.3em;height:1.3em;transform:rotate(-15deg);color:#ee791f}
+.pet-story h1#headline {
+  margin:.2em 0 .45em -.03em;
+  font:615 4.76vw/1.01 PetDisplay, var(--site-font);
+  letter-spacing:-.034em;
+  color:var(--coffee);
+}
+.pet-story h1 span {position:relative;}
+.pet-story h1 svg {width:100%;height:.15em;position:absolute;left:0;bottom:-.1em;color:#ffad33;z-index:-1}
+.pet-story .story-lead {max-width:33vw;color:#5b3e2d;font-size:clamp(17px,1.46vw,31px);font-weight:412;line-height:1.45;text-wrap:pretty}
+.pet-story .story-copy .hero-actions {display:flex;flex-wrap:wrap;gap:.84vw;margin-top:2vw}
+.pet-story .hero-actions .btn {
+  font:540 1.18vw/1.2 PetDisplay,var(--site-font);
+  gap:.62em;
+  min-height:3.65vw;
+  border-radius:50px;
+  padding:.86em 1.44em;
+  justify-content:center;
+  text-decoration:none;
+}
+.pet-story .btn.home-primary {background:#bf4608}
+.pet-story .btn.home-primary:hover {background:#a13a05}
+.pet-story .btn.button-secondary {border:1.4px solid #934822;color:#693015;background:#fff8ec59}
+.pet-story .btn.button-secondary:hover{background:#fff9f2}
+.pet-story .watch-story {display:inline-flex;align-items:center;margin-top:2vw;gap:.78em;font-weight:550;font-size:clamp(14px,1.16vw,24px);border-radius:1em}
+.preview-still {display:grid;position:relative;place-items:center;width:4.4em;aspect-ratio:1.67;overflow:hidden;border-radius:.67em;box-shadow:0 2px 6px #59210b12;}
+.preview-still img {position:absolute;width:100%;height:100%;object-fit:cover}
+.preview-still .round-play{position:relative;display:grid;place-items:center;color:white;background:#361c0d6e;height:100%;width:100%;transition:background .2s}
+.preview-still svg {width:1.24em;height:1.24em}
+.watch-story .time{font:400 .87em/1 var(--site-font);color:#75503b;border-left:1px solid #ba9c82;padding-left:.8em;font-variant-numeric:tabular-nums}
+.watch-story:hover .watch-label{text-decoration:underline;text-underline-offset:.25em}
+.watch-story:hover .round-play{background:#351f0c99}
+.pet-story .moment {position:relative;justify-self:end;width:63%;margin:0;align-self:center;isolation:isolate;container-type:inline-size;}
+.story-stage {position:relative;aspect-ratio:1.6;isolation:isolate}
+.story-stage::after {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg, var(--oat),#fff3e4de 5%,#fff3e436 13%,#fff3e400 19%)}
+.story-stage > :is(img,video),.button-pads {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.pet-story:not(.is-showing) .story-stage > video {opacity:0}
+.pet-story .invitation {
+  display:flex;align-items:center;justify-content:center;gap:.55em;
+  position:absolute;bottom:13%;left:-9%;
+  font-size:clamp(13px,1.79cqw,22px);color:#773b1e;line-height:1;
+  z-index:2;pointer-events:none;transform:rotate(-6deg);
+}
+.invitation > svg:first-child {width:1.23em;height:1.23em}
+.invitation .hint-arrow {position:absolute;left:106%;top:-32%;width:6.4cqw;transform:rotate(-40deg)}
+.button-pads{z-index:2}
+.pet-story .button-pads button {
+  display:grid;place-items:center;position:absolute;left:var(--x);top:81.5%;
+  width:17.6%;height:21%;min-height:48px;transform:translate(-50%,-50%);
+  border-radius:45%;
+}
+.button-pads button::before {
+  content:"";position:absolute;inset:7% 0% 1%;border-radius:50%;
+  border:2px solid #fff;opacity:0;transform:scale(.88);
+  transition:opacity .18s,transform .2s;filter:drop-shadow(0 2px 4px #391f1355)
+}
+.button-pads button:nth-child(n+3)::before {inset-inline:9%}
+.button-pads button:is(:focus-visible,.speaking)::before{opacity:1;transform:scale(1)}
+@media(hover:hover) {
+  .button-pads button:hover::before {opacity:.79;transform:scale(1)}
+}
+.button-pads button.speaking::before{animation:reply-ripple 1.2s ease-out 1}
+@keyframes reply-ripple {0%{opacity:0;transform:scale(.82)}20%{opacity:1;transform:scale(.96)}100%{opacity:0;transform:scale(1.22)}}
+.pet-story .story-caption {
+  position:absolute;z-index:4;bottom:32%;left:var(--at,42%);
+  display:flex;width:max-content;max-width:45%;gap:.6em;
+  align-items:center;justify-content:center;padding:.72em 1.09em;
+  font:540 clamp(14px,2.24cqw,26px)/1.1 PetDisplay, var(--site-font);
+  color:var(--coffee);background:#fffbf4;border-radius:2em;
+  box-shadow:0 6px 22px #37180426;
+  pointer-events:none;opacity:0;transform:translate(-50%,5px);
+  transition:opacity .16s,transform .22s;
+}
+.story-caption::after {content:'';position:absolute;top:95%;left:var(--tail,50%);transform:translate(-50%,-50%) rotate(45deg);width:.8em;height:.8em;border-radius:2px;background:#fffbf4}
+.pet-story .story-caption[data-phrase="water"] {left:51%;--tail:79%}
+.pet-story .story-caption[data-phrase="play"] {left:var(--play-x,41.55%)}
+.pet-story .story-caption.visible{transform:translate(-50%,0);opacity:1}
+.story-caption .voice {display:flex;align-items:center;gap:.12em;color:var(--accent);height:1em}
+.voice i {display:block;width:.14em;height:.4em;border-radius:3px;background:currentColor}
+.voice i:nth-child(even){height:.78em}
+.voice i:nth-child(3){height:1em}
+.story-caption.visible .voice i {animation:pet-audio .33s ease-in-out infinite alternate}
+.story-caption .voice i:nth-child(2n) {animation-delay:-.24s}
+.story-caption .voice i:nth-child(3) {animation-delay:-.13s}
+.story-caption .voice i:nth-child(5) {animation-delay:-.39s}
+@keyframes pet-audio {to {transform:scaleY(.28)}}
+.pet-story .story-controls {position:absolute;z-index:4;right:4%;top:5%;display:flex;gap:9px}
+.pet-story .story-controls button {border-radius:50%;background:var(--oat);width:clamp(36px,5cqw,50px);aspect-ratio:1;box-shadow:0 3px 10px #36180624;display:grid;place-items:center}
+.story-controls .mute-clip[aria-label=Mute] .quiet,.story-controls .mute-clip[aria-label=Unmute] .volume {display:none}
+.story-time {position:absolute;z-index:2;pointer-events:none;bottom:0;left:0;width:100%;height:3px;}
+.story-time i {display:block;transform-origin:left;transform:scaleX(0);height:100%;background:#da580e}
+.pet-story.is-showing:not(.auto-demo) :is(.invitation,.button-pads),
+.pet-story .moment[data-shot] .invitation,
+.pet-story .moment[data-shot] [data-phrase="water"]:is(button),
+.pet-story .moment[data-shot] [data-phrase="love"]:is(button) {visibility:hidden}
+/* The first two camera angles show only the blue and orange pads. */
+.pet-story .moment[data-shot] .button-pads button {top:92%;width:14%;height:15%}
+.pet-story .moment[data-shot] .button-pads [data-phrase="treat"] {left:34%}
+.pet-story .moment[data-shot] .button-pads [data-phrase="play"] {left:56%}
+.pet-story .moment[data-shot="close"] .button-pads button {top:98%;width:18%}
+.pet-story .moment[data-shot="close"] .button-pads [data-phrase="treat"] {left:25%}
+.pet-story .moment[data-shot="close"] .button-pads [data-phrase="play"] {left:57%}
+.pet-story .moment[data-shot] .story-caption {bottom:21%}
+.pet-story .moment[data-shot] .button-pads button.speaking::before {opacity:0;animation:none}
+.pet-story .story-stage {overflow:hidden}
+.pet-story.demo-paused .story-caption .voice i,
+.pet-story.demo-paused .button-pads button::before {animation-play-state:paused}
+@media (min-width:761px) and (max-width:1110px) {
+  .pet-story .story-copy{margin-left:4%}
+  .pet-story .story-lead{font-size:1.63vw;max-width:35vw}
+  .pet-story .hero-actions .btn{font-size:1.39vw;padding:.75em 1.02em;min-height:38px}
+  .pet-story .watch-story {font-size:1.56vw}
+  .pet-story .moment:before {content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(0deg,var(--oat),transparent 7%,transparent 93%,var(--oat))}
+  .pet-story .invitation{left:-12.6%;bottom:12.6%}
+  .pet-story .invitation > svg:first-child {display:none}
+  .pet-story .invitation {left:-9%}
+  .pet-story .story-eyebrow {font-size:1.65vw}
+}
+@media(max-width:760px) {
+  .enrichment-home .pet-story {display:flex;flex-direction:column;align-items:center;text-align:center}
+  .pet-story .story-copy {margin:0;width:100%;padding:clamp(24px,6vw,42px) 3% 0}
+  .story-eyebrow{font-size:clamp(15px,3.5vw,20px);justify-content:center}
+  .pet-story h1#headline {font-size:clamp(34px,9.75vw,62px);margin:.26em 0 .49em}
+  .pet-story .story-lead {font-size:clamp(16px,3.66vw,20px);margin:auto;max-width:37ch;line-height:1.36;text-wrap:balance}
+  .pet-story .story-copy .hero-actions {justify-content:center;gap:2vw;margin-top:1.25em}
+  .pet-story .hero-actions .btn {font-size:clamp(13px,3.6vw,18px);padding:.85em 1em;min-height:44px}
+  .pet-story .home-primary svg {display:none}
+  .pet-story .moment{width:100%;margin-top:-.32em}
+  .pet-story .watch-story{font-size:clamp(14px,3.6vw,17px);margin-top:1em;position:relative;z-index:2}
+  .preview-still{width:3.6em}
+  .pet-story .story-stage::after{background:linear-gradient(180deg,var(--oat),#fff3e400 14%)}
+  .pet-story .invitation{font:500 12px PetDisplay,var(--site-font);gap:.32em;left:3%;bottom:auto;top:12%;background:#fff6e9ed;color:#512810;transform:none;border-radius:20px;padding:6px 10px}
+  .invitation .hint-arrow{display:none}
+  .pet-story .story-caption{font-size:clamp(13px,3.45vw,16px);padding:.64em .91em}
+  .pet-story .story-caption[data-phrase="water"] {left:46%}
+  .pet-story .story-controls{top:12%;right:3%}
+}
+@media (max-width:369px) {
+  .pet-story .hero-actions .btn {font-size:12.5px;padding:0 .84em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .pet-story *, .pet-story ::before, .pet-story ::after {transition:none!important;animation:none!important}
+}
